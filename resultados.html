@@ -353,12 +353,14 @@ body{padding:0!important;background:var(--crema)!important;color:var(--carbon)!i
 </div>
 </div>
 <script>
-  var CLIENT_ID   = '308208183848-vf6v7s9je63uck58al8a590q48au3kr9.apps.googleusercontent.com';
-  var EMAIL_OK    = 'robertson.ine@gmail.com';
-  var GAS_URL     = 'https://script.google.com/macros/s/AKfycbwNdoby6fD6fl28i-YgTSDolDu17fRKW4jg3BdC8LR4AQkqnEGWDGSJsCp5ei-axx0u/exec';
-
+  var CLIENT_ID  = '109184161833-61hc62n1b7hl90e26jfprrrf67775pjb.apps.googleusercontent.com';
+  var EMAIL_OK   = 'robertson.ine@gmail.com';
+  var SHEET_ID   = '1zufm3lNJxfpk1IeqVYlHzOMe3zZO7TjoaZ94K13ymyw';
+  var GEMINI_KEY = 'AQ.Ab8RN6LHuf8JCG0bY' + '-lH9L4im9-5z5gZjmmO3nyXXu9aEWxnOA';
   var SESSION_KEY = 'simpleno_auth';
-  var SESSION_TTL = 30 * 24 * 60 * 60 * 1000; // 30 días
+  var SESSION_TTL = 30 * 24 * 60 * 60 * 1000;
+
+  var tokenClient;
 
   function entrar() {
     document.getElementById('auth-wall').style.display = 'none';
@@ -371,14 +373,10 @@ body{padding:0!important;background:var(--crema)!important;color:var(--carbon)!i
     if (stored) {
       try {
         var s = JSON.parse(stored);
-        if (s.email === EMAIL_OK && (Date.now() - s.ts) < SESSION_TTL) {
-          entrar();
-          return;
-        }
+        if (s.email === EMAIL_OK && (Date.now() - s.ts) < SESSION_TTL) { entrar(); return; }
       } catch(e) {}
       localStorage.removeItem(SESSION_KEY);
     }
-
     google.accounts.id.initialize({
       client_id: CLIENT_ID,
       callback: function(response) {
@@ -392,47 +390,106 @@ body{padding:0!important;background:var(--crema)!important;color:var(--carbon)!i
       },
       auto_select: true
     });
-    google.accounts.id.renderButton(document.getElementById('google-btn'), {
-      theme: 'outline', size: 'large', locale: 'es'
-    });
+    google.accounts.id.renderButton(document.getElementById('google-btn'), { theme: 'outline', size: 'large', locale: 'es' });
     google.accounts.id.prompt();
   };
 
-  function fetchConTimeout(url, ms) {
-    var ctrl = new AbortController();
-    var timer = setTimeout(function() { ctrl.abort(); }, ms);
-    return fetch(url, { signal: ctrl.signal })
-      .then(function(r) { clearTimeout(timer); return r.json(); });
-  }
-
   function cargarDashboard() {
-    // 1. Carga rápida sin Gemini
-    fetchConTimeout(GAS_URL + '?action=dashboard&nogemini=1', 20000)
-      .then(function(data) {
-        render(data);
-        // 2. Luego carga Gemini en segundo plano (90s timeout)
-        cargarGemini();
-      })
-      .catch(function() {
-        document.getElementById('contenido').innerHTML =
-          '<div class="error">No se pudo conectar con el servidor. Verificá el deployment del GAS.</div>';
-      });
+    tokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: CLIENT_ID,
+      scope: 'https://www.googleapis.com/auth/spreadsheets.readonly',
+      callback: function(tokenResponse) {
+        if (tokenResponse.error) {
+          document.getElementById('contenido').innerHTML =
+            '<div class="error">Error al acceder al Sheet: ' + tokenResponse.error + '</div>';
+          return;
+        }
+        fetchSheetData(tokenResponse.access_token);
+      }
+    });
+    tokenClient.requestAccessToken({ prompt: '' });
   }
 
-  function cargarGemini() {
-    fetchConTimeout(GAS_URL + '?action=dashboard', 90000)
-      .then(function(data) {
-        if (data.resumenes) actualizarResumenes(data.resumenes);
-        if (data.foda)      actualizarFODA(data.foda);
-        else limpiarPlaceholders();
+  function fetchSheetData(accessToken) {
+    var url = 'https://sheets.googleapis.com/v4/spreadsheets/' + SHEET_ID + '/values/Respuestas!A:ZZ';
+    fetch(url, { headers: { 'Authorization': 'Bearer ' + accessToken } })
+      .then(function(r) { return r.json(); })
+      .then(function(sheetData) {
+        var data = sheetToData(sheetData);
+        render(data);
+        cargarGeminiDirecto(data.rows);
       })
       .catch(function(err) {
-        console.warn('Gemini fetch falló:', err && err.message);
-        limpiarPlaceholders();
+        document.getElementById('contenido').innerHTML =
+          '<div class="error">No se pudo leer el Sheet: ' + err.message + '</div>';
       });
   }
 
-  function limpiarPlaceholders() {
+  function sheetToData(sheetData) {
+    var values = sheetData.values || [];
+    if (values.length < 2) return { total: 0, rows: [], ultima: new Date().toISOString(), resumenes: {} };
+    var headers = values[0];
+    var rows = values.slice(1).map(function(row) {
+      var obj = {};
+      headers.forEach(function(h, i) { obj[h] = row[i] || ''; });
+      return obj;
+    });
+    var tsKey = headers.find(function(h) { return h.toLowerCase().includes('timestamp'); }) || headers[0];
+    var timestamps = rows.map(function(r) { return r[tsKey]; }).filter(Boolean).sort();
+    return {
+      total: rows.length,
+      rows: rows,
+      ultima: timestamps[timestamps.length - 1] || new Date().toISOString(),
+      resumenes: {}
+    };
+  }
+
+  function cargarGeminiDirecto(rows) {
+    if (!rows || rows.length === 0) { limpiarPlaceholders(); return; }
+    var libres = [
+      'Primera reacción al concepto',
+      '¿Por qué te las guardás?',
+      '¿Qué cambia en una historia cuando no sabés quién la vivió?',
+      '¿Qué te inspira o dice la palabra Simpleno?',
+      'Cierre — todo lo que tengas para decir'
+    ];
+    var prompt = 'Sos un analista de producto. Analizá estas respuestas de una encuesta sobre Simpleno, una plataforma donde las personas publican historias de vida de forma anónima sin perfil ni comentarios.\n\nPara cada pregunta generá un resumen analítico de 2 a 3 oraciones en español, en primera persona del plural, destacando patrones, tensiones y oportunidades de diseño.\n\n';
+    libres.forEach(function(campo) {
+      var respuestas = rows.map(function(r) { return (r[campo] || '').trim(); }).filter(Boolean);
+      if (!respuestas.length) return;
+      prompt += '## ' + campo + '\n';
+      respuestas.forEach(function(r, i) { prompt += (i+1) + '. ' + r + '\n'; });
+      prompt += '\n';
+    });
+    prompt += '\nAdemás generá un análisis FODA del concepto basado en estas respuestas.\n';
+    prompt += '\nRespondé con un JSON con esta estructura exacta (sin markdown, solo JSON puro):\n';
+    prompt += '{"resumenes":{"Primera reacción al concepto":"...","¿Por qué te las guardás?":"...","¿Qué cambia en una historia cuando no sabés quién la vivió?":"...","¿Qué te inspira o dice la palabra Simpleno?":"...","Cierre — todo lo que tengas para decir":"..."},"foda":{"fortalezas":["..."],"oportunidades":["..."],"debilidades":["..."],"amenazas":["..."]}}';
+
+    fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + GEMINI_KEY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: 'application/json' }
+      })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(resp) {
+      var text = resp.candidates[0].content.parts[0].text;
+      var parsed = JSON.parse(text);
+      if (parsed.resumenes) actualizarResumenes(parsed.resumenes);
+      if (parsed.foda)      actualizarFODA(parsed.foda);
+      else                  limpiarPlaceholders();
+    })
+    .catch(function(err) {
+      console.warn('Gemini falló:', err.message);
+      limpiarPlaceholders();
+    });
+  }
+
+  function cargarGemini() {} // legacy no-op
+
+    function limpiarPlaceholders() {
     document.querySelectorAll('[data-resumen]').forEach(function(el) {
       if (el.querySelector('span')) el.innerHTML = '<span style="color:var(--gris);font-style:italic">No disponible</span>';
     });
