@@ -415,6 +415,13 @@ body{padding:0!important;background:var(--crema)!important;color:var(--carbon)!i
     fetch(url, { headers: { 'Authorization': 'Bearer ' + accessToken } })
       .then(function(r) { return r.json(); })
       .then(function(sheetData) {
+        if (sheetData.error) {
+          document.getElementById('contenido').innerHTML =
+            '<div class="error">Sheets API error: ' + sheetData.error.code + ' — ' + sheetData.error.message + '</div>';
+          return;
+        }
+        var hojas = sheetData.values ? 'OK (' + (sheetData.values.length) + ' filas)' : 'sin values';
+        console.log('Sheet response:', hojas, sheetData);
         var data = sheetToData(sheetData);
         render(data);
         cargarGeminiDirecto(data.rows);
