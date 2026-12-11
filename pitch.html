@@ -315,6 +315,17 @@ html, body {
   #prev { left: 6px; }
   #next { right: 6px; }
 }
+
+/* ── BUILDS (PowerPoint-style) ── */
+[data-step] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+[data-step].visible {
+  opacity: 1;
+  transform: translateY(0);
+}
 </style>
 </head>
 <body>
@@ -331,7 +342,7 @@ html, body {
     <div class="slide-inner">
       <div class="eyebrow">Historias de gente común, sin autor.</div>
       <p class="hook-q">¿Qué contarías si pudieras no preocuparte por lo que pensarán de vos?</p>
-      <span class="hook-gold">De esa pregunta nace Simpleno.</span>
+      <span class="hook-gold" data-step>De esa pregunta nace Simpleno.</span>
     </div>
   </div>
 
@@ -406,7 +417,7 @@ html, body {
         </div>
 
         <!-- Texto -->
-        <h2>Si necesitamos contar hasta el postre que nos comemos, ¿por qué nos callamos de lo que nos hace verdaderamente humanos?</h2>
+        <h2 data-step>Si necesitamos contar hasta el postre que nos comemos, ¿por qué nos callamos de lo que nos hace verdaderamente humanos?</h2>
 
       </div>
     </div>
@@ -419,12 +430,12 @@ html, body {
       <div class="propuesta-texto">
         <div class="eyebrow">La propuesta</div>
         <h2>Un espacio para contar vivencias reales, genuinas, que elimina las barreras que nos impiden hacerlo.</h2>
-        <div class="propuesta-tags">
+        <div class="propuesta-tags" data-step>
           <span>Sin nombre</span>
           <span>Sin comentarios</span>
           <span>Sin opiniones</span>
         </div>
-        <p class="propuesta-key">Solo la historia. Solo el silencio. Solo la resonancia.</p>
+        <p class="propuesta-key" data-step>Solo la historia. Solo el silencio. Solo la resonancia.</p>
       </div>
     </div>
   </div>
@@ -433,9 +444,9 @@ html, body {
   <div class="slide slide--step">
     <div class="slide-inner">
       <div class="step-label">01 · Soltar</div>
-      <img class="slide-icon" src="assets/icono_01_soltar.svg" alt="Soltar">
-      <h2>Hay experiencias que permanecen con nosotros.</h2>
-      <p class="slide-key">Porque cuando creemos que guardamos vivencias, en realidad esas vivencias nos guardan a nosotros.</p>
+      <img class="slide-icon" data-step src="assets/icono_01_soltar.svg" alt="Soltar">
+      <h2 data-step>Hay experiencias que permanecen con nosotros.</h2>
+      <p class="slide-key" data-step>Porque cuando creemos que guardamos vivencias, en realidad esas vivencias nos guardan a nosotros.</p>
     </div>
   </div>
 
@@ -443,9 +454,9 @@ html, body {
   <div class="slide slide--step">
     <div class="slide-inner">
       <div class="step-label">02 · Ser auténticos</div>
-      <img class="slide-icon" src="assets/icono_02_ser_autenticos.svg" alt="Ser auténticos">
-      <h2>Contar sin construir una versión de nosotros mismos.</h2>
-      <p class="slide-key">La verdad tiene peso. Lo genuino tiene potencia. Lo auténtico nos acerca.</p>
+      <img class="slide-icon" data-step src="assets/icono_02_ser_autenticos.svg" alt="Ser auténticos">
+      <h2 data-step>Contar sin construir una versión de nosotros mismos.</h2>
+      <p class="slide-key" data-step>La verdad tiene peso. Lo genuino tiene potencia. Lo auténtico nos acerca.</p>
     </div>
   </div>
 
@@ -453,9 +464,9 @@ html, body {
   <div class="slide slide--step">
     <div class="slide-inner">
       <div class="step-label">03 · Liberarse</div>
-      <img class="slide-icon" src="assets/icono_03_liberarse.svg" alt="Liberarse">
-      <h2>Dejar de cargar solos lo que nos pasa.</h2>
-      <p class="slide-key">Nombrar también puede ser una forma de hacerlo más liviano.</p>
+      <img class="slide-icon" data-step src="assets/icono_03_liberarse.svg" alt="Liberarse">
+      <h2 data-step>Dejar de cargar solos lo que nos pasa.</h2>
+      <p class="slide-key" data-step>Nombrar también puede ser una forma de hacerlo más liviano.</p>
     </div>
   </div>
 
@@ -463,9 +474,9 @@ html, body {
   <div class="slide slide--step">
     <div class="slide-inner">
       <div class="step-label">04 · Dar</div>
-      <img class="slide-icon" src="assets/icono_04_dar.svg" alt="Dar">
-      <h2>Compartir sin esperar nada a cambio.</h2>
-      <p class="slide-key">Contar también puede ser un acto de generosidad.</p>
+      <img class="slide-icon" data-step src="assets/icono_04_dar.svg" alt="Dar">
+      <h2 data-step>Compartir sin esperar nada a cambio.</h2>
+      <p class="slide-key" data-step>Contar también puede ser un acto de generosidad.</p>
     </div>
   </div>
 
@@ -473,9 +484,9 @@ html, body {
   <div class="slide slide--step">
     <div class="slide-inner">
       <div class="step-label">05 · Conectar</div>
-      <img class="slide-icon" src="assets/icono_05_conectar.svg" alt="Conectar">
-      <h2>Encontrarnos en las historias de otros.</h2>
-      <p class="slide-key">Una historia puede conectar dos vidas que nunca se cruzarán.</p>
+      <img class="slide-icon" data-step src="assets/icono_05_conectar.svg" alt="Conectar">
+      <h2 data-step>Encontrarnos en las historias de otros.</h2>
+      <p class="slide-key" data-step>Una historia puede conectar dos vidas que nunca se cruzarán.</p>
     </div>
   </div>
 
@@ -483,9 +494,9 @@ html, body {
   <div class="slide slide--step">
     <div class="slide-inner">
       <div class="step-label">06 · Trascender</div>
-      <img class="slide-icon" src="assets/icono_06_trascender.svg" alt="Trascender">
-      <h2>Que lo vivido siga teniendo sentido para otro.</h2>
-      <p class="slide-key">Ahí aparece el sentido más profundo de compartir.</p>
+      <img class="slide-icon" data-step src="assets/icono_06_trascender.svg" alt="Trascender">
+      <h2 data-step>Que lo vivido siga teniendo sentido para otro.</h2>
+      <p class="slide-key" data-step>Ahí aparece el sentido más profundo de compartir.</p>
     </div>
   </div>
 
@@ -493,7 +504,7 @@ html, body {
   <div class="slide slide--cierre">
     <div class="slide-inner">
       <p class="cierre-grande">Las personas pasan.<br>Las historias no.</p>
-      <p class="cierre-url">simpleno.co</p>
+      <p class="cierre-url" data-step>simpleno.co</p>
     </div>
   </div>
 
@@ -512,35 +523,80 @@ html, body {
   const counterEl = document.getElementById('counter');
   const fsBtn = document.getElementById('btn-fs');
   let current = 0;
+  let stepIndex = 0;
   const total = slides.length;
 
   slides.forEach((_, i) => {
     const d = document.createElement('button');
     d.className = 'dot' + (i === 0 ? ' active' : '');
     d.setAttribute('aria-label', 'Slide ' + (i + 1));
-    d.addEventListener('click', () => goTo(i));
+    d.addEventListener('click', () => jumpTo(i));
     dotsEl.appendChild(d);
   });
 
-  function goTo(n) {
-    slides[current].classList.remove('active');
-    dotsEl.children[current].classList.remove('active');
-    current = n;
-    slides[current].classList.add('active');
-    dotsEl.children[current].classList.add('active');
-    prevBtn.disabled = current === 0;
-    nextBtn.disabled = current === total - 1;
+  function steps(slideEl) {
+    return Array.from(slideEl.querySelectorAll('[data-step]'));
+  }
+
+  function updateNav() {
+    prevBtn.disabled = current === 0 && stepIndex === 0;
+    nextBtn.disabled = current === total - 1 && stepIndex === steps(slides[current]).length;
     counterEl.textContent = (current + 1) + ' / ' + total;
   }
 
-  prevBtn.addEventListener('click', () => { if (current > 0) goTo(current - 1); });
-  nextBtn.addEventListener('click', () => { if (current < total - 1) goTo(current + 1); });
+  function goTo(n) {
+    steps(slides[current]).forEach(el => el.classList.remove('visible'));
+    slides[current].classList.remove('active');
+    dotsEl.children[current].classList.remove('active');
+    current = n;
+    stepIndex = 0;
+    slides[current].classList.add('active');
+    dotsEl.children[current].classList.add('active');
+    updateNav();
+  }
+
+  function jumpTo(n) {
+    // clicking a dot shows the slide fresh (no builds revealed)
+    goTo(n);
+  }
+
+  function handleNext() {
+    const s = steps(slides[current]);
+    if (stepIndex < s.length) {
+      s[stepIndex].classList.add('visible');
+      stepIndex++;
+      updateNav();
+    } else if (current < total - 1) {
+      goTo(current + 1);
+    }
+  }
+
+  function handlePrev() {
+    if (stepIndex > 0) {
+      stepIndex--;
+      steps(slides[current])[stepIndex].classList.remove('visible');
+      updateNav();
+    } else if (current > 0) {
+      slides[current].classList.remove('active');
+      dotsEl.children[current].classList.remove('active');
+      current--;
+      const s = steps(slides[current]);
+      stepIndex = s.length;
+      s.forEach(el => el.classList.add('visible'));
+      slides[current].classList.add('active');
+      dotsEl.children[current].classList.add('active');
+      updateNav();
+    }
+  }
+
+  prevBtn.addEventListener('click', handlePrev);
+  nextBtn.addEventListener('click', handleNext);
 
   document.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { if (current > 0) goTo(current - 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') handlePrev();
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
       e.preventDefault();
-      if (current < total - 1) goTo(current + 1);
+      handleNext();
     }
   });
 
@@ -549,8 +605,8 @@ html, body {
   document.addEventListener('touchend', e => {
     const dx = e.changedTouches[0].clientX - touchStartX;
     if (Math.abs(dx) > 50) {
-      if (dx < 0 && current < total - 1) goTo(current + 1);
-      if (dx > 0 && current > 0) goTo(current - 1);
+      if (dx < 0) handleNext();
+      if (dx > 0) handlePrev();
     }
   });
 
@@ -567,8 +623,7 @@ html, body {
     if (!document.fullscreenElement) fsBtn.textContent = 'pantalla completa';
   });
 
-  prevBtn.disabled = true;
-  counterEl.textContent = '1 / ' + total;
+  updateNav();
 </script>
 </body>
 </html>
