@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simpleno · Los 6 pasos</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: Newsreader, Georgia, serif;
+  background: #24103F;
+  color: #FFFDF9;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 36px;
+  z-index: 20;
+}
+
+.topbar img { width: 130px; height: auto; opacity: 0.9; }
+
+.dots { display: flex; gap: 9px; align-items: center; }
+
+.dot {
+  width: 7px; height: 7px;
+  border-radius: 4px;
+  background: rgba(255,253,249,0.25);
+  cursor: pointer;
+  transition: all 0.35s ease;
+  border: none;
+}
+.dot.active {
+  background: #F5C542;
+  width: 22px;
+}
+
+/* ── DECK ── */
+.deck {
+  position: fixed;
+  inset: 0;
+}
+
+/* ── SLIDES ── */
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 90px 48px 90px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+  text-align: center;
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* subtle radial glow per slide */
+.slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(91,46,148,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.slide-inner {
+  max-width: 700px;
+  width: 100%;
+  position: relative;
+}
+
+.step-label {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: #C9B6EE;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.slide-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 28px;
+  display: block;
+  filter: brightness(0) invert(1) opacity(0.85);
+}
+
+.slide h2 {
+  font-weight: 400;
+  font-size: clamp(28px, 3.2vw, 42px);
+  line-height: 1.18;
+  margin-bottom: 20px;
+  color: #FFFDF9;
+}
+
+.slide-body {
+  font-size: clamp(15px, 1.4vw, 17px);
+  color: rgba(255,253,249,0.6);
+  line-height: 1.75;
+  margin-bottom: 26px;
+  font-weight: 300;
+}
+
+.slide-key {
+  font-size: clamp(16px, 1.5vw, 18px);
+  font-weight: 500;
+  color: #FFFDF9;
+  line-height: 1.55;
+  border-left: 3px solid #F5C542;
+  padding: 4px 0 4px 18px;
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.slide-transition {
+  font-size: 14px;
+  color: #C9B6EE;
+  font-style: italic;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.slide-closing {
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 400;
+  color: #F5C542;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+
+/* ── NAV BUTTONS ── */
+.nav-btn {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,253,249,0.07);
+  border: 1px solid rgba(255,253,249,0.15);
+  color: rgba(255,253,249,0.6);
+  font-size: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  z-index: 20;
+  font-family: inherit;
+}
+.nav-btn:hover {
+  background: rgba(255,253,249,0.14);
+  color: #FFFDF9;
+  border-color: rgba(255,253,249,0.35);
+}
+.nav-btn:disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+.nav-btn:disabled:hover {
+  background: rgba(255,253,249,0.07);
+  color: rgba(255,253,249,0.6);
+  border-color: rgba(255,253,249,0.15);
+}
+#prev { left: 20px; }
+#next { right: 20px; }
+
+/* ── COUNTER ── */
+.counter {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: rgba(255,253,249,0.3);
+  letter-spacing: 0.08em;
+  z-index: 20;
+}
+
+/* ── FULLSCREEN BTN ── */
+.btn-fullscreen {
+  position: fixed;
+  bottom: 20px;
+  right: 24px;
+  background: none;
+  border: 1px solid rgba(255,253,249,0.15);
+  color: rgba(255,253,249,0.35);
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.2s, border-color 0.2s;
+  z-index: 20;
+}
+.btn-fullscreen:hover {
+  color: rgba(255,253,249,0.75);
+  border-color: rgba(255,253,249,0.3);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .topbar { padding: 14px 20px; }
+  .topbar img { width: 100px; }
+  .slide { padding: 80px 28px 80px; }
+  .slide-key { padding-left: 14px; }
+  #prev { left: 8px; }
+  #next { right: 8px; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <img src="assets/logo_oscuro.png" alt="Simpleno">
+  <div class="dots" id="dots"></div>
+</div>
+
+<div class="deck" id="deck">
+
+  <div class="slide active">
+    <div class="slide-inner">
+      <div class="step-label">01 · Soltar</div>
+      <img class="slide-icon" src="assets/icono_01_soltar.svg" alt="Soltar">
+      <h2>Hay experiencias que permanecen con nosotros.</h2>
+      <p class="slide-body">Algunas pesan. Otras transforman, sorprenden, enseñan o dejan una marca que todavía no sabemos explicar. Muchas veces sentimos el impulso de contarlas, y aun así no lo hacemos.</p>
+      <p class="slide-key">Porque cuando creemos que guardamos vivencias, en realidad esas vivencias nos guardan a nosotros.</p>
+      <p class="slide-transition">Pero para soltarlas de verdad, primero hay que dejar de pensar en cómo seremos vistos.</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-inner">
+      <div class="step-label">02 · Ser auténticos</div>
+      <img class="slide-icon" src="assets/icono_02_ser_autenticos.svg" alt="Ser auténticos">
+      <h2>Contar sin construir una versión de nosotros mismos.</h2>
+      <p class="slide-body">Cuando dejamos de pensar tanto en cómo seremos vistos, no hace falta impresionar, justificar, exagerar ni minimizar. Podemos contar lo vivido como lo vivimos.</p>
+      <p class="slide-key">La verdad tiene peso. Lo genuino tiene potencia. Lo auténtico nos acerca.</p>
+      <p class="slide-transition">Y cuando ya no cargamos con la mirada del otro, algo cambia adentro.</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-inner">
+      <div class="step-label">03 · Liberarse</div>
+      <img class="slide-icon" src="assets/icono_03_liberarse.svg" alt="Liberarse">
+      <h2>Dejar de cargar solos lo que nos pasa.</h2>
+      <p class="slide-body">Ponerlo en palabras no cambia lo que ocurrió, pero puede cambiar nuestra relación con eso que llevamos adentro.</p>
+      <p class="slide-key">Nombrar también puede ser una forma de hacerlo más liviano.</p>
+      <p class="slide-transition">Y lo que antes era peso, puede volverse algo que ofrecemos.</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-inner">
+      <div class="step-label">04 · Dar</div>
+      <img class="slide-icon" src="assets/icono_04_dar.svg" alt="Dar">
+      <h2>Compartir sin esperar nada a cambio.</h2>
+      <p class="slide-body">Una vivencia puede ser algo que ofrecemos a otro, sin saber quién la va a leer y sin buscar reconocimiento.</p>
+      <p class="slide-key">Contar también puede ser un acto de generosidad.</p>
+      <p class="slide-transition">Porque a veces esa historia llega justo cuando alguien necesitaba leerla.</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-inner">
+      <div class="step-label">05 · Conectar</div>
+      <img class="slide-icon" src="assets/icono_05_conectar.svg" alt="Conectar">
+      <h2>Encontrarnos en las historias de otros.</h2>
+      <p class="slide-body">No hace falta conocerse para reconocerse en una experiencia. No hace falta que se crucen dos vidas para que una sostenga a la otra.</p>
+      <p class="slide-key">Una historia puede conectar dos vidas que nunca se cruzarán.</p>
+      <p class="slide-transition">Y cuando eso ocurre, lo vivido deja de ser solamente nuestro.</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-inner">
+      <div class="step-label">06 · Trascender</div>
+      <img class="slide-icon" src="assets/icono_06_trascender.svg" alt="Trascender">
+      <h2>Que lo vivido siga teniendo sentido para otro.</h2>
+      <p class="slide-body">Cuando una experiencia acompaña, inspira o sostiene a otra persona, se convierte en algo más grande que quien la vivió.</p>
+      <p class="slide-key">Ahí aparece el sentido más profundo de compartir.</p>
+      <p class="slide-closing">Las personas pasan.<br>Las historias no.</p>
+    </div>
+  </div>
+
+</div>
+
+<button class="nav-btn" id="prev" aria-label="Anterior">&#8592;</button>
+<button class="nav-btn" id="next" aria-label="Siguiente">&#8594;</button>
+<div class="counter" id="counter">1 / 6</div>
+<button class="btn-fullscreen" id="btn-fs">pantalla completa</button>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dotsEl = document.getElementById('dots');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  const counterEl = document.getElementById('counter');
+  const fsBtn = document.getElementById('btn-fs');
+  let current = 0;
+  const total = slides.length;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Ir al paso ' + (i + 1));
+    d.addEventListener('click', () => goTo(i));
+    dotsEl.appendChild(d);
+  });
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dotsEl.children[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    dotsEl.children[current].classList.add('active');
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+    counterEl.textContent = (current + 1) + ' / ' + total;
+  }
+
+  prevBtn.addEventListener('click', () => { if (current > 0) goTo(current - 1); });
+  nextBtn.addEventListener('click', () => { if (current < total - 1) goTo(current + 1); });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { if (current > 0) goTo(current - 1); }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+      e.preventDefault();
+      if (current < total - 1) goTo(current + 1);
+    }
+  });
+
+  // Swipe support
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) {
+      if (dx < 0 && current < total - 1) goTo(current + 1);
+      if (dx > 0 && current > 0) goTo(current - 1);
+    }
+  });
+
+  // Fullscreen
+  fsBtn.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+      fsBtn.textContent = 'salir';
+    } else {
+      document.exitFullscreen();
+      fsBtn.textContent = 'pantalla completa';
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) fsBtn.textContent = 'pantalla completa';
+  });
+
+  // Init
+  prevBtn.disabled = true;
+  counterEl.textContent = '1 / ' + total;
+</script>
+</body>
+</html>
