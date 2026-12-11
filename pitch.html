@@ -242,18 +242,50 @@ html, body {
 }
 
 /* ── CIERRE ── */
+.slide--cierre { overflow: hidden; }
+
+.cierre-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+img.cierre-bg[data-step] { transform: none; transition: opacity 0.65s ease; }
+
+.cierre-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,8,36,0.62);
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+  pointer-events: none;
+}
+.cierre-bg.visible ~ .cierre-overlay { opacity: 1; }
+
+.slide--cierre .slide-inner {
+  position: relative;
+  z-index: 2;
+}
+.cierre-bg.visible ~ .cierre-overlay ~ .slide-inner .cierre-grande { color: #FFFDF9; }
+.cierre-bg.visible ~ .cierre-overlay ~ .slide-inner .cierre-url { color: #C9B6EE; opacity: 1; }
+
 .slide--cierre .cierre-grande {
   font-size: clamp(36px, 5vw, 68px);
   font-weight: 400;
-  line-height: 1.15;
+  line-height: 1.2;
   color: #24103F;
-  margin-bottom: 28px;
+  margin-bottom: 16px;
+  transition: opacity 0.4s ease, transform 0.4s ease, color 0.5s ease;
 }
 .slide--cierre .cierre-url {
   font-size: 15px;
   letter-spacing: 0.1em;
   color: #5B2E94;
   opacity: 0.6;
+  transition: opacity 0.4s ease, transform 0.4s ease, color 0.5s ease;
 }
 
 /* ── NAV ── */
@@ -502,6 +534,8 @@ html, body {
 
   <!-- 10. CIERRE -->
   <div class="slide slide--cierre">
+    <img class="cierre-bg" data-step src="assets/dna.jpg" alt="">
+    <div class="cierre-overlay"></div>
     <div class="slide-inner">
       <p class="cierre-grande" data-step>Las personas pasan.</p>
       <p class="cierre-grande" data-step>Las historias no.</p>
