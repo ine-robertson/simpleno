@@ -348,6 +348,23 @@ img.cierre-bg[data-step] { transform: none; transition: opacity 0.65s ease; }
   #next { right: 6px; }
 }
 
+/* ── PASO 01 SOLTAR: split foto + texto ── */
+.slide--soltar { padding: 90px 48px; }
+.soltar-split {
+  display: flex;
+  align-items: center;
+  gap: 52px;
+  max-width: 920px;
+  width: 100%;
+}
+.soltar-foto {
+  width: 280px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+}
+.slide--soltar .slide-inner { max-width: 540px; }
+
 /* ── SLIDE CON FONDO DE IMAGEN (reutilizable) ── */
 .slide-bg {
   position: absolute;
@@ -468,14 +485,15 @@ img.slide-bg[data-step] { transform: none; transition: opacity 0.65s ease; }
   </div>
 
   <!-- 4. PASO 01 -->
-  <div class="slide slide--step">
-    <img class="slide-bg" data-step src="assets/soltar.jpg" alt="" style="object-position: center 30%;">
-    <div class="slide-bg-overlay"></div>
-    <div class="slide-inner">
-      <div class="step-label">01 · Soltar</div>
-      <img class="slide-icon" data-step src="assets/icono_01_soltar.svg" alt="Soltar">
-      <h2 data-step>Hay experiencias que permanecen con nosotros.</h2>
-      <p class="slide-key" data-step>Porque cuando creemos que guardamos vivencias, en realidad esas vivencias nos guardan a nosotros.</p>
+  <div class="slide slide--step slide--soltar">
+    <div class="soltar-split">
+      <img class="soltar-foto" data-step src="assets/soltar.jpg" alt="Soltar">
+      <div class="slide-inner" style="text-align:left;">
+        <div class="step-label">01 · Soltar</div>
+        <img class="slide-icon" data-step src="assets/icono_01_soltar.svg" alt="Soltar">
+        <h2 data-step>Hay experiencias que permanecen con nosotros.</h2>
+        <p class="slide-key" data-step>Porque cuando creemos que guardamos vivencias, en realidad esas vivencias nos guardan a nosotros.</p>
+      </div>
     </div>
   </div>
 
