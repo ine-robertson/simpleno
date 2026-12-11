@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simpleno · Pitch con texto</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: Newsreader, Georgia, serif;
+  background: #FFFDF9;
+  color: #24103F;
+}
+
+.topbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 36px;
+  z-index: 20;
+  background: rgba(255,253,249,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #EEE9EF;
+}
+.topbar img { width: 120px; height: auto; }
+.dots { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; max-width: 220px; }
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 3px;
+  background: #DED6EC;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  border: none;
+  flex-shrink: 0;
+}
+.dot.active { background: #5B2E94; width: 18px; }
+
+.deck { position: fixed; inset: 0; }
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 90px 64px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+  text-align: center;
+}
+.slide.active { opacity: 1; pointer-events: auto; }
+.slide-inner { max-width: 820px; width: 100%; }
+
+.eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: #5B2E94;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+/* ── HOOK ── */
+.slide--hook .hook-q {
+  font-size: clamp(28px, 3.8vw, 54px);
+  font-weight: 400;
+  line-height: 1.18;
+  color: #24103F;
+  margin-bottom: 28px;
+}
+.hook-gold {
+  display: inline-block;
+  font-size: clamp(16px, 1.6vw, 20px);
+  font-weight: 500;
+  color: #24103F;
+  background: #F5C542;
+  padding: 3px 10px;
+}
+
+/* ── PROBLEMA ── */
+.slide--problema .problema-split {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  text-align: left;
+}
+.slide--problema h2 {
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 400;
+  line-height: 1.28;
+  color: #24103F;
+  flex: 1;
+}
+
+/* Instagram mockup */
+.ig-post {
+  width: 230px;
+  flex-shrink: 0;
+  background: #fff;
+  border: 1px solid #DBDBDB;
+  border-radius: 4px;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 12px;
+  color: #262626;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.10);
+}
+.ig-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+}
+.ig-avatar {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  flex-shrink: 0;
+}
+.ig-user { flex: 1; line-height: 1.3; }
+.ig-username { font-weight: 600; font-size: 12px; display: block; }
+.ig-location { font-size: 10px; color: #737373; }
+.ig-menu { font-size: 16px; color: #262626; letter-spacing: 1px; }
+.ig-photo { display: block; line-height: 0; }
+.ig-actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 12px 5px;
+}
+.ig-actions-left { display: flex; gap: 12px; }
+.ig-actions svg { width: 22px; height: 22px; }
+.ig-likes { padding: 0 12px 4px; font-weight: 600; font-size: 12px; }
+.ig-caption { padding: 0 12px 10px; font-size: 12px; line-height: 1.4; color: #262626; }
+.ig-caption strong { font-weight: 600; }
+.ig-caption .ig-hashtag { color: #00376B; }
+
+/* ── PROPUESTA ── */
+.slide--propuesta {
+  padding: 0 !important;
+  text-align: left;
+}
+.propuesta-split {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.propuesta-foto {
+  flex: 0 0 45%;
+  overflow: hidden;
+  position: relative;
+}
+.propuesta-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.propuesta-texto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 56px 60px 52px;
+  background: #FFFDF9;
+}
+.slide--propuesta .eyebrow { margin-bottom: 20px; }
+.slide--propuesta h2 {
+  font-size: clamp(22px, 2.4vw, 36px);
+  font-weight: 400;
+  line-height: 1.22;
+  color: #24103F;
+  margin-bottom: 28px;
+}
+.propuesta-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 28px;
+}
+.propuesta-tags span {
+  border: 1px solid #DED6EC;
+  color: #5B2E94;
+  padding: 7px 18px;
+  border-radius: 100px;
+  font-size: 14px;
+}
+.propuesta-key {
+  font-size: clamp(15px, 1.4vw, 18px);
+  color: #63596A;
+  font-style: italic;
+  line-height: 1.65;
+}
+@media (max-width: 700px) {
+  .propuesta-split { flex-direction: column; }
+  .propuesta-foto { flex: 0 0 220px; }
+  .propuesta-texto { padding: 32px 28px; }
+}
+
+/* ── CUERPO Y TRANSICIÓN (solo en versión con texto) ── */
+.slide-body {
+  font-size: clamp(14px, 1.3vw, 16px);
+  color: #665D70;
+  line-height: 1.75;
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+.slide-transition {
+  font-size: 13px;
+  color: #5B2E94;
+  font-style: italic;
+  opacity: 0.75;
+  margin-top: 18px;
+}
+.hook-body {
+  font-size: clamp(14px, 1.3vw, 16px);
+  color: #63596A;
+  line-height: 1.75;
+  max-width: 620px;
+  margin: 0 auto 20px;
+}
+.problema-body {
+  font-size: clamp(14px, 1.3vw, 16px);
+  color: #63596A;
+  line-height: 1.75;
+  margin-top: 18px;
+}
+
+/* ── STEPS ── */
+.slide--step .step-label {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: #5B2E94;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.slide--step .slide-icon {
+  width: 110px; height: 110px;
+  margin: 0 auto 26px;
+  display: block;
+}
+.slide--step h2 {
+  font-size: clamp(24px, 2.6vw, 36px);
+  font-weight: 400;
+  line-height: 1.18;
+  color: #24103F;
+  margin-bottom: 16px;
+}
+.slide-key {
+  font-size: clamp(16px, 1.5vw, 18px);
+  font-weight: 500;
+  color: #24103F;
+  line-height: 1.55;
+  border-left: 3px solid #F5C542;
+  padding: 4px 0 4px 18px;
+  text-align: left;
+  display: inline-block;
+}
+
+/* ── CIERRE ── */
+.slide--cierre .cierre-grande {
+  font-size: clamp(36px, 5vw, 68px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #24103F;
+  margin-bottom: 28px;
+}
+.slide--cierre .cierre-url {
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: #5B2E94;
+  opacity: 0.6;
+}
+
+/* ── NAV ── */
+.nav-btn {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 1px solid #DED6EC;
+  color: #5B2E94;
+  font-size: 18px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+  z-index: 20;
+  font-family: inherit;
+}
+.nav-btn:hover { background: #F4EEFF; border-color: #5B2E94; }
+.nav-btn:disabled { opacity: 0.18; cursor: default; }
+.nav-btn:disabled:hover { background: none; }
+#prev { left: 20px; }
+#next { right: 20px; }
+
+.counter {
+  position: fixed;
+  bottom: 24px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #9A8FAA;
+  letter-spacing: 0.08em;
+  z-index: 20;
+}
+.btn-fullscreen {
+  position: fixed;
+  bottom: 20px; right: 24px;
+  background: none;
+  border: 1px solid #EEE9EF;
+  color: #9A8FAA;
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.2s, border-color 0.2s;
+  z-index: 20;
+}
+.btn-fullscreen:hover { color: #5B2E94; border-color: #DED6EC; }
+
+@media (max-width: 700px) {
+  .topbar { padding: 12px 18px; }
+  .topbar img { width: 95px; }
+  .slide { padding: 72px 20px; }
+  .slide--problema .problema-split { flex-direction: column; gap: 24px; }
+  .ig-post { width: 200px; }
+  #prev { left: 6px; }
+  #next { right: 6px; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <img src="assets/logo_claro.png" alt="Simpleno">
+  <div class="dots" id="dots"></div>
+</div>
+
+<div class="deck" id="deck">
+
+  <!-- 1. HOOK -->
+  <div class="slide slide--hook active">
+    <div class="slide-inner">
+      <div class="eyebrow">Historias de gente común, sin autor.</div>
+      <p class="hook-q">¿Qué contarías si pudieras no preocuparte por lo que pensarán de vos?</p>
+      <p class="hook-body">Probablemente hay algo. No tiene que ser extraordinario. Tal vez algo que te cambió, algo que superaste, una decisión, una pérdida. Algo que nunca encontraste dónde y cómo contar.</p>
+      <span class="hook-gold">De esa pregunta nace Simpleno.</span>
+      <p class="slide-transition">Si necesitamos contar hasta el postre que nos comemos, ¿por qué nos callamos de lo que nos hace verdaderamente humanos?</p>
+    </div>
+  </div>
+
+  <!-- 2. PROBLEMA -->
+  <div class="slide slide--problema">
+    <div class="slide-inner">
+      <div class="eyebrow">La pregunta</div>
+      <div class="problema-split">
+
+        <!-- Instagram post -->
+        <div class="ig-post">
+          <div class="ig-header">
+            <div class="ig-avatar"></div>
+            <div class="ig-user">
+              <span class="ig-username">sofi.cocina</span>
+              <span class="ig-location">Córdoba, Argentina</span>
+            </div>
+            <span class="ig-menu">···</span>
+          </div>
+          <div class="ig-photo">
+            <svg viewBox="0 0 230 230" xmlns="http://www.w3.org/2000/svg" width="230" height="230">
+              <!-- Fondo foto cálido -->
+              <rect width="230" height="230" fill="#F0EAE0"/>
+              <!-- Sombra plato -->
+              <ellipse cx="118" cy="122" rx="82" ry="78" fill="rgba(0,0,0,0.07)"/>
+              <!-- Plato -->
+              <circle cx="115" cy="115" r="82" fill="#FFFFFF"/>
+              <circle cx="115" cy="115" r="74" fill="none" stroke="#F5F0EC" stroke-width="1.5"/>
+              <!-- Base arroz/risotto -->
+              <ellipse cx="115" cy="120" rx="52" ry="38" fill="#E8D4A2"/>
+              <!-- Textura arroz -->
+              <ellipse cx="102" cy="116" rx="10" ry="6" fill="#DFC490" transform="rotate(-15,102,116)"/>
+              <ellipse cx="120" cy="112" rx="12" ry="6" fill="#DFC490" transform="rotate(8,120,112)"/>
+              <ellipse cx="112" cy="128" rx="10" ry="6" fill="#DFC490" transform="rotate(-8,112,128)"/>
+              <ellipse cx="128" cy="124" rx="11" ry="6" fill="#DFC490" transform="rotate(12,128,124)"/>
+              <!-- Salmón -->
+              <path d="M94,115 Q107,96 128,106 Q140,116 134,133 Q120,142 100,136 Z" fill="#E8906A"/>
+              <path d="M98,117 Q110,100 128,110 Q138,120 132,134 Q120,140 102,135 Z" fill="#F0A07C"/>
+              <path d="M102,120 Q113,110 126,116" stroke="#D47A58" stroke-width="1.2" fill="none" opacity="0.5"/>
+              <path d="M100,127 Q112,117 124,123" stroke="#D47A58" stroke-width="1.2" fill="none" opacity="0.5"/>
+              <!-- Palta -->
+              <ellipse cx="143" cy="118" rx="16" ry="22" fill="#6B9A52" transform="rotate(12,143,118)"/>
+              <ellipse cx="143" cy="118" rx="10" ry="15" fill="#A0C87A" transform="rotate(12,143,118)"/>
+              <ellipse cx="144" cy="119" rx="5" ry="8" fill="#7A5230" transform="rotate(12,143,118)"/>
+              <!-- Ciboulette / hierba -->
+              <path d="M94,106 Q97,98 101,100" stroke="#4A8A36" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <path d="M97,103 Q101,95 105,98" stroke="#4A8A36" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <path d="M140,104 Q144,97 148,99" stroke="#4A8A36" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <!-- Semillas de sésamo -->
+              <ellipse cx="112" cy="135" rx="2" ry="1" fill="#C8AA70" transform="rotate(25,112,135)"/>
+              <ellipse cx="120" cy="138" rx="2" ry="1" fill="#C8AA70" transform="rotate(-15,120,138)"/>
+              <ellipse cx="128" cy="134" rx="1.8" ry="1" fill="#C8AA70" transform="rotate(10,128,134)"/>
+              <!-- Parmesano -->
+              <path d="M128,126 Q133,122 138,126 Q136,131 130,130 Z" fill="white" opacity="0.9"/>
+              <path d="M105,132 Q109,128 114,131 Q112,136 107,134 Z" fill="white" opacity="0.9"/>
+            </svg>
+          </div>
+          <div class="ig-actions">
+            <div class="ig-actions-left">
+              <!-- Heart -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <!-- Comment -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <!-- Share -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </div>
+            <!-- Bookmark -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8" width="22" height="22"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="ig-likes">847 Me gusta</div>
+          <div class="ig-caption"><strong>sofi.cocina</strong> Risotto de champiñones, el de siempre 🍄✨ <span class="ig-hashtag">#food #almuerzo #casero #córdoba</span></div>
+        </div>
+
+        <!-- Texto -->
+        <h2>Si necesitamos contar hasta el postre que nos comemos, ¿por qué nos callamos de lo que nos hace verdaderamente humanos?</h2>
+        <p class="problema-body">Por miedo al prejuicio. Porque no queremos que una experiencia nos defina. Porque a veces solo necesitamos que alguien escuche, no que nos resuelva. Porque hemos hecho una cultura donde somos expertos en mostrarnos superficialmente pero analfabetos en sentir y empatizar genuinamente.</p>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. PROPUESTA -->
+  <div class="slide slide--propuesta">
+    <div class="propuesta-split">
+      <div class="propuesta-foto"><img src="assets/personas-grupo.avif" alt="Personas en grupo"></div>
+      <div class="propuesta-texto">
+        <div class="eyebrow">La propuesta</div>
+        <h2>Un espacio para contar vivencias reales, genuinas, que elimina las barreras que nos impiden hacerlo.</h2>
+        <div class="propuesta-tags">
+          <span>Sin nombre</span>
+          <span>Sin comentarios</span>
+          <span>Sin opiniones</span>
+        </div>
+        <p class="propuesta-key">Solo la historia. Solo el silencio. Solo la resonancia.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. PASO 01 -->
+  <div class="slide slide--step">
+    <div class="slide-inner">
+      <div class="step-label">01 · Soltar</div>
+      <img class="slide-icon" src="assets/icono_01_soltar.svg" alt="Soltar">
+      <h2>Hay experiencias que permanecen con nosotros.</h2>
+      <p class="slide-body">Algunas pesan. Otras transforman, sorprenden o dejan una marca que todavía no sabemos explicar. Muchas veces sentimos el impulso de contarlas, y aun así no lo hacemos por miedo al juicio.</p>
+      <p class="slide-key">Porque cuando creemos que guardamos vivencias, en realidad esas vivencias nos guardan a nosotros.</p>
+      <p class="slide-transition">Pero para soltarlas de verdad, primero hay que dejar de pensar en cómo seremos vistos.</p>
+    </div>
+  </div>
+
+  <!-- 5. PASO 02 -->
+  <div class="slide slide--step">
+    <div class="slide-inner">
+      <div class="step-label">02 · Ser auténticos</div>
+      <img class="slide-icon" src="assets/icono_02_ser_autenticos.svg" alt="Ser auténticos">
+      <h2>Contar sin construir una versión de nosotros mismos.</h2>
+      <p class="slide-body">Cuando dejamos de pensar tanto en cómo seremos vistos, no hace falta impresionar, justificar, exagerar ni minimizar. Podemos contar lo vivido como lo vivimos.</p>
+      <p class="slide-key">La verdad tiene peso. Lo genuino tiene potencia. Lo auténtico nos acerca.</p>
+      <p class="slide-transition">Y cuando ya no cargamos con la mirada del otro, algo cambia adentro.</p>
+    </div>
+  </div>
+
+  <!-- 6. PASO 03 -->
+  <div class="slide slide--step">
+    <div class="slide-inner">
+      <div class="step-label">03 · Liberarse</div>
+      <img class="slide-icon" src="assets/icono_03_liberarse.svg" alt="Liberarse">
+      <h2>Dejar de cargar solos lo que nos pasa.</h2>
+      <p class="slide-body">Ponerlo en palabras no cambia lo que ocurrió, pero puede cambiar nuestra relación con eso que llevamos adentro y el peso que tiene.</p>
+      <p class="slide-key">Nombrar también puede ser una forma de hacerlo más liviano.</p>
+      <p class="slide-transition">Y lo que antes era peso, puede volverse algo que ofrecemos.</p>
+    </div>
+  </div>
+
+  <!-- 7. PASO 04 -->
+  <div class="slide slide--step">
+    <div class="slide-inner">
+      <div class="step-label">04 · Dar</div>
+      <img class="slide-icon" src="assets/icono_04_dar.svg" alt="Dar">
+      <h2>Compartir sin esperar nada a cambio.</h2>
+      <p class="slide-body">Una vivencia puede ser algo que ofrecemos a otro, sin saber quién la va a leer y sin buscar reconocimiento.</p>
+      <p class="slide-key">Contar también puede ser un acto de generosidad.</p>
+      <p class="slide-transition">Porque a veces esa historia llega justo cuando alguien necesitaba leerla.</p>
+    </div>
+  </div>
+
+  <!-- 8. PASO 05 -->
+  <div class="slide slide--step">
+    <div class="slide-inner">
+      <div class="step-label">05 · Conectar</div>
+      <img class="slide-icon" src="assets/icono_05_conectar.svg" alt="Conectar">
+      <h2>Encontrarnos en las historias de otros.</h2>
+      <p class="slide-body">No hace falta conocerse para reconocerse en una experiencia. No hace falta que se crucen dos vidas para que una sostenga a la otra.</p>
+      <p class="slide-key">Una historia puede conectar dos vidas que nunca se cruzarán.</p>
+      <p class="slide-transition">Y cuando eso ocurre, lo vivido deja de ser solamente nuestro.</p>
+    </div>
+  </div>
+
+  <!-- 9. PASO 06 -->
+  <div class="slide slide--step">
+    <div class="slide-inner">
+      <div class="step-label">06 · Trascender</div>
+      <img class="slide-icon" src="assets/icono_06_trascender.svg" alt="Trascender">
+      <h2>Que lo vivido siga teniendo sentido para otro.</h2>
+      <p class="slide-body">Cuando una experiencia acompaña, inspira o sostiene a otra persona, se convierte en algo más grande que quien la vivió.</p>
+      <p class="slide-key">Ahí aparece el sentido más profundo de compartir.</p>
+      <p class="slide-transition">Y así, historia tras historia, vamos construyendo algo más grande.</p>
+    </div>
+  </div>
+
+  <!-- 10. CIERRE -->
+  <div class="slide slide--cierre">
+    <div class="slide-inner">
+      <p class="slide-body" style="max-width:640px;margin:0 auto 32px;">Historia tras historia, construimos un tejido invisible de experiencias humanas. Una memoria colectiva que puede permanecer mucho más allá de nosotros.</p>
+      <p class="cierre-grande">Las personas pasan.<br>Las historias no.</p>
+      <p class="cierre-url">simpleno.co</p>
+    </div>
+  </div>
+
+</div>
+
+<button class="nav-btn" id="prev" aria-label="Anterior">&#8592;</button>
+<button class="nav-btn" id="next" aria-label="Siguiente">&#8594;</button>
+<div class="counter" id="counter"></div>
+<button class="btn-fullscreen" id="btn-fs">pantalla completa</button>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dotsEl = document.getElementById('dots');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  const counterEl = document.getElementById('counter');
+  const fsBtn = document.getElementById('btn-fs');
+  let current = 0;
+  const total = slides.length;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Slide ' + (i + 1));
+    d.addEventListener('click', () => goTo(i));
+    dotsEl.appendChild(d);
+  });
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dotsEl.children[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    dotsEl.children[current].classList.add('active');
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+    counterEl.textContent = (current + 1) + ' / ' + total;
+  }
+
+  prevBtn.addEventListener('click', () => { if (current > 0) goTo(current - 1); });
+  nextBtn.addEventListener('click', () => { if (current < total - 1) goTo(current + 1); });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { if (current > 0) goTo(current - 1); }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+      e.preventDefault();
+      if (current < total - 1) goTo(current + 1);
+    }
+  });
+
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) {
+      if (dx < 0 && current < total - 1) goTo(current + 1);
+      if (dx > 0 && current > 0) goTo(current - 1);
+    }
+  });
+
+  fsBtn.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+      fsBtn.textContent = 'salir';
+    } else {
+      document.exitFullscreen();
+      fsBtn.textContent = 'pantalla completa';
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) fsBtn.textContent = 'pantalla completa';
+  });
+
+  prevBtn.disabled = true;
+  counterEl.textContent = '1 / ' + total;
+</script>
+</body>
+</html>
