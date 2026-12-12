@@ -349,6 +349,48 @@ html, body {
 .resonancia-item { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 80px; }
 .resonancia-item img { width: 48px; height: 48px; }
 .resonancia-item span { font-size: 11px; color: #63596A; text-align: center; line-height: 1.3; }
+
+/* ── SPLIT CON FOTO (texto) ── */
+.slide--split-txt {
+  flex-direction: row !important;
+  padding: 0 !important;
+  text-align: left;
+  align-items: stretch;
+}
+.split-txt-left {
+  flex: 0 0 42%;
+  overflow: hidden;
+  position: relative;
+}
+.split-txt-left img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.split-txt-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 60px 48px 60px 52px;
+  overflow-y: auto;
+}
+.slide--split-txt .slide-inner {
+  max-width: none;
+  text-align: left;
+  position: relative;
+}
+.slide--split-txt .step-label,
+.slide--split-txt .eyebrow { text-align: left; }
+.slide--split-txt h2 { text-align: left; }
+@media (max-width: 700px) {
+  .slide--split-txt { flex-direction: column !important; }
+  .split-txt-left { flex: 0 0 220px; }
+  .split-txt-right { padding: 32px 28px; }
+}
 </style>
 </head>
 <body>
@@ -366,7 +408,9 @@ html, body {
   </div>
 
   <!-- 2. HOOK -->
-  <div class="slide slide--hook">
+  <div class="slide slide--split-txt">
+    <div class="split-txt-left"><img src="assets/hook.png" alt=""></div>
+    <div class="split-txt-right">
     <div class="slide-inner">
       <div class="eyebrow">Historias de gente común, sin autor.</div>
       <p class="hook-q">¿Qué contarías si pudieras no preocuparte por lo que pensarán de vos?</p>
@@ -374,41 +418,17 @@ html, body {
       <span class="hook-gold">De esa pregunta nace Simpleno.</span>
       <p class="slide-transition">Si necesitamos contar hasta el postre que nos comemos, ¿por qué nos callamos de lo que nos hace verdaderamente humanos?</p>
     </div>
+    </div>
   </div>
 
-  <!-- 3. PROBLEMA -->
-  <div class="slide slide--problema">
-    <div class="slide-inner">
-      <div class="eyebrow">La necesidad existe.</div>
-      <div class="problema-split">
-        <div class="ig-post">
-          <div class="ig-header">
-            <div class="ig-avatar"></div>
-            <div class="ig-user"><span class="ig-username">sofi.cocina</span><span class="ig-location">Córdoba, Argentina</span></div>
-            <span class="ig-menu">···</span>
-          </div>
-          <div class="ig-photo">
-            <svg viewBox="0 0 230 230" xmlns="http://www.w3.org/2000/svg" width="230" height="230">
-              <rect width="230" height="230" fill="#F0EAE0"/>
-              <circle cx="115" cy="115" r="82" fill="#FFFFFF"/>
-              <ellipse cx="115" cy="120" rx="52" ry="38" fill="#E8D4A2"/>
-              <path d="M94,115 Q107,96 128,106 Q140,116 134,133 Q120,142 100,136 Z" fill="#E8906A"/>
-              <ellipse cx="143" cy="118" rx="16" ry="22" fill="#6B9A52" transform="rotate(12,143,118)"/>
-            </svg>
-          </div>
-          <div class="ig-actions">
-            <div class="ig-actions-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8" width="22" height="22"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8" width="22" height="22"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            </div>
-          </div>
-          <div class="ig-likes">847 Me gusta</div>
-          <div class="ig-caption"><strong>sofi.cocina</strong> Risotto de champiñones 🍄✨</div>
-        </div>
-        <div>
-          <h2>¿Por qué nos callamos de lo que nos hace verdaderamente humanos?</h2>
-          <p class="problema-body">Por miedo al prejuicio. Porque no queremos que una experiencia nos defina o etiquete. Porque a veces solo necesitamos que alguien escuche, no que nos resuelva. Porque nos puede resultar incomodo hablar de cosas que llegan a nuestras fibras. Porque nos queremos mostrar siempre muy "racionales" y hablar desde el sentir suena de novela, da verguenza. Porque hemos hecho una cultura donde somos expertos en mostrarnos superficialmente pero analfabetos en sentir y empatizar genuinamente.</p>
-        </div>
+    <!-- 3. PROBLEMA -->
+  <div class="slide slide--split-txt">
+    <div class="split-txt-left"><img src="assets/ig-post.png" alt=""></div>
+    <div class="split-txt-right">
+      <div class="slide-inner">
+        <div class="eyebrow">La necesidad existe.</div>
+        <h2>¿Por qué nos callamos de lo que nos hace verdaderamente humanos?</h2>
+        <p class="problema-body">Por miedo al prejuicio. Porque no queremos que una experiencia nos defina o etiquete. Porque a veces solo necesitamos que alguien escuche, no que nos resuelva. Porque nos puede resultar incomodo hablar de cosas que llegan a nuestras fibras. Porque nos queremos mostrar siempre muy "racionales" y hablar desde el sentir suena de novela, da verguenza. Porque hemos hecho una cultura donde somos expertos en mostrarnos superficialmente pero analfabetos en sentir y empatizar genuinamente.</p>
       </div>
     </div>
   </div>
@@ -437,7 +457,9 @@ html, body {
   </div>
 
   <!-- 5. CÓMO -->
-  <div class="slide slide--step">
+  <div class="slide slide--split-txt">
+    <div class="split-txt-left"><img src="assets/como.png" alt=""></div>
+    <div class="split-txt-right">
     <div class="slide-inner">
       <div class="step-label">¿Cómo lo lograríamos?</div>
       <img class="slide-icon" src="assets/isotipo_claro.png" alt="Simpleno" style="filter:none;object-fit:contain;">
@@ -452,10 +474,13 @@ html, body {
         <div class="resonancia-item"><img src="assets/resonancia_04.svg" alt=""><span>Tu historia me inspira</span></div>
       </div>
     </div>
+    </div>
   </div>
 
   <!-- 6. MOTIVACIÓN -->
-  <div class="slide slide--step">
+  <div class="slide slide--split-txt">
+    <div class="split-txt-left"><img src="assets/motivacion.jpg" alt=""></div>
+    <div class="split-txt-right">
     <div class="slide-inner">
       <div class="step-label">Las motivaciones</div>
       <img class="slide-icon" src="assets/logo_claro.png" alt="Simpleno" style="filter:none;object-fit:contain;">
@@ -463,10 +488,13 @@ html, body {
       <p class="slide-body">Hay una enorme necesidad de contar hasta lo que comemos. Publicamos el postre que nos comemos. Paradójicamente, ¿por qué nos callamos de lo que nos hace verdaderamente humanos y nos diferencia de toda especie, incluso de los Robots?</p>
       <p class="slide-key">Cuál es la motivación para hacer lo que naturalmente no queremos hacer.</p>
     </div>
+    </div>
   </div>
 
   <!-- 7. SOLTAR -->
-  <div class="slide slide--step">
+  <div class="slide slide--split-txt">
+    <div class="split-txt-left"><img src="assets/soltar.png" alt=""></div>
+    <div class="split-txt-right">
     <div class="slide-inner">
       <div class="step-label">01 · Soltar</div>
       <img class="slide-icon" src="assets/icono_01_soltar.svg" alt="Soltar">
@@ -476,9 +504,12 @@ html, body {
       <p class="slide-transition">Pero para soltarlas de verdad, primero hay que dejar de pensar en cómo seremos vistos.</p>
     </div>
   </div>
+    </div>
 
   <!-- 8. SER AUTÉNTICOS -->
-  <div class="slide slide--step">
+  <div class="slide slide--split-txt">
+    <div class="split-txt-left"><img src="assets/autentico.png" alt=""></div>
+    <div class="split-txt-right">
     <div class="slide-inner">
       <div class="step-label">02 · Ser auténticos</div>
       <img class="slide-icon" src="assets/icono_02_ser_autenticos.svg" alt="Ser auténticos">
@@ -488,9 +519,12 @@ html, body {
       <p class="slide-transition">Y cuando ya no cargamos con la mirada del otro, algo cambia adentro.</p>
     </div>
   </div>
+    </div>
 
   <!-- 9. LIBERARSE -->
-  <div class="slide slide--step">
+  <div class="slide slide--split-txt">
+    <div class="split-txt-left"><img src="assets/liberarse.png" alt=""></div>
+    <div class="split-txt-right">
     <div class="slide-inner">
       <div class="step-label">03 · Liberarse</div>
       <img class="slide-icon" src="assets/icono_03_liberarse.svg" alt="Liberarse">
@@ -500,9 +534,12 @@ html, body {
       <p class="slide-transition">Y lo que antes era peso, puede volverse algo que ofrecemos.</p>
     </div>
   </div>
+    </div>
 
   <!-- 10. DAR -->
-  <div class="slide slide--step">
+  <div class="slide slide--split-txt">
+    <div class="split-txt-left"><img src="assets/dar.png" alt=""></div>
+    <div class="split-txt-right">
     <div class="slide-inner">
       <div class="step-label">04 · Dar</div>
       <img class="slide-icon" src="assets/icono_04_dar.svg" alt="Dar">
@@ -512,9 +549,12 @@ html, body {
       <p class="slide-transition">Porque a veces esa historia llega justo cuando alguien necesitaba leerla.</p>
     </div>
   </div>
+    </div>
 
   <!-- 11. CONECTAR -->
-  <div class="slide slide--step">
+  <div class="slide slide--split-txt">
+    <div class="split-txt-left"><img src="assets/conectar.png" alt=""></div>
+    <div class="split-txt-right">
     <div class="slide-inner">
       <div class="step-label">05 · Conectar</div>
       <img class="slide-icon" src="assets/icono_05_conectar.png" alt="Conectar" style="object-fit:contain;">
@@ -524,9 +564,12 @@ html, body {
       <p class="slide-transition">Y cuando eso ocurre, lo vivido deja de ser solamente nuestro.</p>
     </div>
   </div>
+    </div>
 
   <!-- 12. TRASCENDER -->
-  <div class="slide slide--step">
+  <div class="slide slide--split-txt">
+    <div class="split-txt-left"><img src="assets/trascender.png" alt=""></div>
+    <div class="split-txt-right">
     <div class="slide-inner">
       <div class="step-label">06 · Trascender</div>
       <img class="slide-icon" src="assets/isotipo_claro.png" alt="Trascender" style="filter:none;object-fit:contain;width:88px;height:88px;">
@@ -536,14 +579,18 @@ html, body {
       <p class="slide-key">Una memoria colectiva que puede permanecer mucho más allá de nosotros.</p>
     </div>
   </div>
+    </div>
 
   <!-- 13. CONCLUSIÓN -->
-  <div class="slide slide--cierre">
+  <div class="slide slide--split-txt">
+    <div class="split-txt-left"><img src="assets/dna.jpg" alt=""></div>
+    <div class="split-txt-right">
     <div class="slide-inner">
       <p class="slide-body" style="max-width:640px;margin:0 auto 32px;">Historia tras historia, vamos construyendo un tejido invisible de experiencias humanas. Una memoria colectiva que puede permanecer mucho más allá de nosotros.</p>
       <p class="cierre-grande">Las personas pasan,<br>las historias se quedan.</p>
       <img style="width:clamp(140px,18vw,220px);height:auto;display:block;margin:28px auto 12px;" src="assets/logo_claro.png" alt="Simpleno">
       <p class="cierre-url">simpleno.co</p>
+    </div>
     </div>
   </div>
 
