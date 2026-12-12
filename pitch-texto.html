@@ -355,8 +355,13 @@ html, body {
 
 <div class="deck" id="deck">
 
-  <!-- 1. HOOK -->
-  <div class="slide slide--hook active">
+  <!-- 1. LOGO -->
+  <div class="slide active" style="background:#FFFDF9; flex-direction:column;">
+    <img style="width:clamp(280px,36vw,520px);height:auto;display:block;" src="assets/logo_claro.png" alt="Simpleno">
+  </div>
+
+  <!-- 2. HOOK -->
+  <div class="slide slide--hook">
     <div class="slide-inner">
       <div class="eyebrow">Historias de gente común, sin autor.</div>
       <p class="hook-q">¿Qué contarías si pudieras no preocuparte por lo que pensarán de vos?</p>
@@ -369,7 +374,7 @@ html, body {
   <!-- 2. PROBLEMA -->
   <div class="slide slide--problema">
     <div class="slide-inner">
-      <div class="eyebrow">La pregunta</div>
+      <div class="eyebrow">¿La necesidad existe?</div>
       <div class="problema-split">
 
         <!-- Instagram post -->
@@ -437,7 +442,7 @@ html, body {
         </div>
 
         <!-- Texto -->
-        <h2>Si necesitamos contar hasta el postre que nos comemos, ¿por qué nos callamos de lo que nos hace verdaderamente humanos?</h2>
+        <h2>¿Por qué nos callamos de lo que nos hace verdaderamente humanos?</h2>
         <p class="problema-body">Por miedo al prejuicio. Porque no queremos que una experiencia nos defina. Porque a veces solo necesitamos que alguien escuche, no que nos resuelva. Porque hemos hecho una cultura donde somos expertos en mostrarnos superficialmente pero analfabetos en sentir y empatizar genuinamente.</p>
 
       </div>
@@ -450,18 +455,29 @@ html, body {
       <div class="propuesta-foto"><img src="assets/personas-grupo.avif" alt="Personas en grupo"></div>
       <div class="propuesta-texto">
         <div class="eyebrow">La propuesta</div>
-        <h2>Un espacio para contar vivencias reales, genuinas, que elimina las barreras que nos impiden hacerlo.</h2>
+        <h2>Plataforma de Vivencias Reales escritas en primera persona. Eliminando barreras.</h2>
         <div class="propuesta-tags">
-          <span>Sin nombre</span>
+          <span>Sin autor</span>
+          <span>Sin likes</span>
           <span>Sin comentarios</span>
-          <span>Sin opiniones</span>
         </div>
-        <p class="propuesta-key">Solo la historia. Solo el silencio. Solo la resonancia.</p>
+        <p class="propuesta-key">Las únicas reacciones posibles son de resonancia: esto resuena conmigo, te entiendo, me diste una idea, tu historia me inspira.</p>
       </div>
     </div>
   </div>
 
-  <!-- 4. PASO 01 -->
+  <!-- 4. MOTIVACIÓN -->
+  <div class="slide slide--step">
+    <div class="slide-inner">
+      <div class="step-label">Las motivaciones</div>
+      <img class="slide-icon" src="assets/logo_claro.png" alt="Simpleno">
+      <h2>¿Por qué lo haríamos?</h2>
+      <p class="slide-body">Hay una enorme necesidad de contar hasta lo que comemos. Publicamos el postre que nos comemos. Paradójicamente, ¿por qué nos callamos de lo que nos hace verdaderamente humanos y nos diferencia de toda especie, incluso de los Robots?</p>
+      <p class="slide-key">Cuál es la motivación para hacer lo que naturalmente no queremos hacer.</p>
+    </div>
+  </div>
+
+  <!-- 5. PASO 01 -->
   <div class="slide slide--step">
     <div class="slide-inner">
       <div class="step-label">01 · Soltar</div>
@@ -478,7 +494,7 @@ html, body {
     <div class="slide-inner">
       <div class="step-label">02 · Ser auténticos</div>
       <img class="slide-icon" src="assets/icono_02_ser_autenticos.svg" alt="Ser auténticos">
-      <h2>Contar sin construir una versión de nosotros mismos.</h2>
+      <h2>Contar sin alterar la versión de nosotros mismos.</h2>
       <p class="slide-body">Cuando dejamos de pensar tanto en cómo seremos vistos, no hace falta impresionar, justificar, exagerar ni minimizar. Podemos contar lo vivido como lo vivimos.</p>
       <p class="slide-key">La verdad tiene peso. Lo genuino tiene potencia. Lo auténtico nos acerca.</p>
       <p class="slide-transition">Y cuando ya no cargamos con la mirada del otro, algo cambia adentro.</p>
@@ -513,7 +529,7 @@ html, body {
   <div class="slide slide--step">
     <div class="slide-inner">
       <div class="step-label">05 · Conectar</div>
-      <img class="slide-icon" src="assets/icono_05_conectar.svg" alt="Conectar">
+      <img class="slide-icon" src="assets/icono_05_conectar.png" alt="Conectar">
       <h2>Encontrarnos en las historias de otros.</h2>
       <p class="slide-body">No hace falta conocerse para reconocerse en una experiencia. No hace falta que se crucen dos vidas para que una sostenga a la otra.</p>
       <p class="slide-key">Una historia puede conectar dos vidas que nunca se cruzarán.</p>
@@ -533,13 +549,20 @@ html, body {
     </div>
   </div>
 
-  <!-- 10. CIERRE -->
+  <!-- 12. CIERRE -->
   <div class="slide slide--cierre">
     <div class="slide-inner">
-      <p class="slide-body" style="max-width:640px;margin:0 auto 32px;">Historia tras historia, construimos un tejido invisible de experiencias humanas. Una memoria colectiva que puede permanecer mucho más allá de nosotros.</p>
-      <p class="cierre-grande">Las personas pasan.<br>Las historias no.</p>
+      <p class="slide-body" style="max-width:640px;margin:0 auto 32px;">Historia tras historia, vamos construyendo un tejido invisible de experiencias humanas. Una memoria colectiva que puede permanecer mucho más allá de nosotros.</p>
+      <p class="cierre-grande">Las personas pasan,<br>las historias quedan.</p>
+      <img style="width:clamp(140px,18vw,220px);height:auto;display:block;margin:28px auto 12px;" src="assets/logo_claro.png" alt="Simpleno">
       <p class="cierre-url">simpleno.co</p>
     </div>
+  </div>
+
+  <!-- 13. GRACIAS -->
+  <div class="slide" style="background:#24103F; flex-direction:column; gap:32px;">
+    <p style="font-size:clamp(80px,12vw,160px);font-weight:400;color:#FFFDF9;margin:0;line-height:1;font-family:Newsreader,Georgia,serif;">Gracias.</p>
+    <img style="width:clamp(180px,22vw,300px);height:auto;display:block;" src="assets/logo_claro.png" alt="Simpleno">
   </div>
 
 </div>
