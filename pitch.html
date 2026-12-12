@@ -233,6 +233,14 @@ img.cierre-bg[data-step] { transform: none; transition: opacity 0.65s ease; }
   margin-bottom: 16px;
   transition: opacity 0.4s ease, transform 0.4s ease, color 0.5s ease;
 }
+.cierre-logo {
+  width: clamp(160px, 20vw, 280px);
+  height: auto;
+  display: block;
+  margin: 28px auto 16px;
+  filter: brightness(0) invert(1) opacity(0.9);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
 .slide--cierre .cierre-url {
   font-size: 15px;
   letter-spacing: 0.1em;
@@ -459,8 +467,9 @@ img.cierre-bg[data-step] { transform: none; transition: opacity 0.65s ease; }
     <img class="cierre-bg" data-step src="assets/dna.jpg" alt="">
     <div class="cierre-overlay"></div>
     <div class="slide-inner">
-      <p class="cierre-grande" data-step>Las personas pasan.</p>
-      <p class="cierre-grande" data-step>Las historias no.</p>
+      <p class="cierre-grande" data-step>Las personas pasan,</p>
+      <p class="cierre-grande" data-step>las historias quedan.</p>
+      <img class="cierre-logo" data-step src="assets/logo_claro.png" alt="Simpleno">
       <p class="cierre-url" data-step>simpleno.co</p>
     </div>
   </div>
