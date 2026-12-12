@@ -145,6 +145,15 @@ html, body {
   max-width: 480px;
   margin-bottom: 16px;
 }
+.split-sub {
+  font-size: clamp(16px, 1.6vw, 22px);
+  font-weight: 300;
+  color: #63596A;
+  line-height: 1.6;
+  max-width: 440px;
+  margin-top: 4px;
+}
+
 .split-logo {
   width: clamp(140px, 18vw, 260px);
   height: auto;
@@ -390,7 +399,16 @@ img.cierre-bg[data-step] { transform: none; transition: opacity 0.65s ease; }
     </div>
   </div>
 
-  <!-- 5. SOLTAR -->
+  <!-- 5. MOTIVACIÓN -->
+  <div class="slide slide--split">
+    <div class="split-placeholder"></div>
+    <div class="split-right">
+      <h2 data-step>¿Por qué lo haríamos?</h2>
+      <p class="split-sub" data-step>Cuál es la motivación para hacerlo que naturalmente no queremos hacer.</p>
+    </div>
+  </div>
+
+  <!-- 6. SOLTAR -->
   <div class="slide slide--split">
     <div class="split-left">
       <img src="assets/soltar.jpg" alt="" style="object-position: center 85%;">
