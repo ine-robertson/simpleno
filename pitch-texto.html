@@ -344,6 +344,11 @@ html, body {
   #prev { left: 6px; }
   #next { right: 6px; }
 }
+
+.resonancias-row { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+.resonancia-item { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 80px; }
+.resonancia-item img { width: 48px; height: 48px; }
+.resonancia-item span { font-size: 11px; color: #63596A; text-align: center; line-height: 1.3; }
 </style>
 </head>
 <body>
@@ -371,113 +376,85 @@ html, body {
     </div>
   </div>
 
-  <!-- 2. PROBLEMA -->
+  <!-- 3. PROBLEMA -->
   <div class="slide slide--problema">
     <div class="slide-inner">
       <div class="eyebrow">La necesidad existe.</div>
       <div class="problema-split">
-
-        <!-- Instagram post -->
         <div class="ig-post">
           <div class="ig-header">
             <div class="ig-avatar"></div>
-            <div class="ig-user">
-              <span class="ig-username">sofi.cocina</span>
-              <span class="ig-location">Córdoba, Argentina</span>
-            </div>
+            <div class="ig-user"><span class="ig-username">sofi.cocina</span><span class="ig-location">Córdoba, Argentina</span></div>
             <span class="ig-menu">···</span>
           </div>
           <div class="ig-photo">
             <svg viewBox="0 0 230 230" xmlns="http://www.w3.org/2000/svg" width="230" height="230">
-              <!-- Fondo foto cálido -->
               <rect width="230" height="230" fill="#F0EAE0"/>
-              <!-- Sombra plato -->
-              <ellipse cx="118" cy="122" rx="82" ry="78" fill="rgba(0,0,0,0.07)"/>
-              <!-- Plato -->
               <circle cx="115" cy="115" r="82" fill="#FFFFFF"/>
-              <circle cx="115" cy="115" r="74" fill="none" stroke="#F5F0EC" stroke-width="1.5"/>
-              <!-- Base arroz/risotto -->
               <ellipse cx="115" cy="120" rx="52" ry="38" fill="#E8D4A2"/>
-              <!-- Textura arroz -->
-              <ellipse cx="102" cy="116" rx="10" ry="6" fill="#DFC490" transform="rotate(-15,102,116)"/>
-              <ellipse cx="120" cy="112" rx="12" ry="6" fill="#DFC490" transform="rotate(8,120,112)"/>
-              <ellipse cx="112" cy="128" rx="10" ry="6" fill="#DFC490" transform="rotate(-8,112,128)"/>
-              <ellipse cx="128" cy="124" rx="11" ry="6" fill="#DFC490" transform="rotate(12,128,124)"/>
-              <!-- Salmón -->
               <path d="M94,115 Q107,96 128,106 Q140,116 134,133 Q120,142 100,136 Z" fill="#E8906A"/>
-              <path d="M98,117 Q110,100 128,110 Q138,120 132,134 Q120,140 102,135 Z" fill="#F0A07C"/>
-              <path d="M102,120 Q113,110 126,116" stroke="#D47A58" stroke-width="1.2" fill="none" opacity="0.5"/>
-              <path d="M100,127 Q112,117 124,123" stroke="#D47A58" stroke-width="1.2" fill="none" opacity="0.5"/>
-              <!-- Palta -->
               <ellipse cx="143" cy="118" rx="16" ry="22" fill="#6B9A52" transform="rotate(12,143,118)"/>
-              <ellipse cx="143" cy="118" rx="10" ry="15" fill="#A0C87A" transform="rotate(12,143,118)"/>
-              <ellipse cx="144" cy="119" rx="5" ry="8" fill="#7A5230" transform="rotate(12,143,118)"/>
-              <!-- Ciboulette / hierba -->
-              <path d="M94,106 Q97,98 101,100" stroke="#4A8A36" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-              <path d="M97,103 Q101,95 105,98" stroke="#4A8A36" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-              <path d="M140,104 Q144,97 148,99" stroke="#4A8A36" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-              <!-- Semillas de sésamo -->
-              <ellipse cx="112" cy="135" rx="2" ry="1" fill="#C8AA70" transform="rotate(25,112,135)"/>
-              <ellipse cx="120" cy="138" rx="2" ry="1" fill="#C8AA70" transform="rotate(-15,120,138)"/>
-              <ellipse cx="128" cy="134" rx="1.8" ry="1" fill="#C8AA70" transform="rotate(10,128,134)"/>
-              <!-- Parmesano -->
-              <path d="M128,126 Q133,122 138,126 Q136,131 130,130 Z" fill="white" opacity="0.9"/>
-              <path d="M105,132 Q109,128 114,131 Q112,136 107,134 Z" fill="white" opacity="0.9"/>
             </svg>
           </div>
           <div class="ig-actions">
             <div class="ig-actions-left">
-              <!-- Heart -->
-              <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              <!-- Comment -->
-              <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              <!-- Share -->
-              <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8" width="22" height="22"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8" width="22" height="22"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             </div>
-            <!-- Bookmark -->
-            <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8" width="22" height="22"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
           </div>
           <div class="ig-likes">847 Me gusta</div>
-          <div class="ig-caption"><strong>sofi.cocina</strong> Risotto de champiñones, el de siempre 🍄✨ <span class="ig-hashtag">#food #almuerzo #casero #córdoba</span></div>
+          <div class="ig-caption"><strong>sofi.cocina</strong> Risotto de champiñones 🍄✨</div>
         </div>
-
-        <!-- Texto -->
-        <h2>¿Por qué nos callamos de lo que nos hace verdaderamente humanos?</h2>
-        <p class="problema-body">Por miedo al prejuicio. Porque no queremos que una experiencia nos defina. Porque a veces solo necesitamos que alguien escuche, no que nos resuelva. Porque hemos hecho una cultura donde somos expertos en mostrarnos superficialmente pero analfabetos en sentir y empatizar genuinamente.</p>
-
+        <div>
+          <h2>¿Por qué nos callamos de lo que nos hace verdaderamente humanos?</h2>
+          <p class="problema-body">Por miedo al prejuicio. Porque no queremos que una experiencia nos defina. Porque a veces solo necesitamos que alguien escuche, no que nos resuelva. Porque hemos hecho una cultura donde somos expertos en mostrarnos superficialmente pero analfabetos en sentir y empatizar genuinamente.</p>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- 3. PROPUESTA -->
+  <!-- 4. PROPUESTA -->
   <div class="slide slide--propuesta">
     <div class="propuesta-split">
       <div class="propuesta-foto"><img src="assets/personas-grupo.avif" alt="Personas en grupo"></div>
       <div class="propuesta-texto">
         <div class="eyebrow">La propuesta</div>
         <h2>Plataforma de Vivencias Reales escritas en primera persona. Eliminando barreras.</h2>
-        <div class="propuesta-tags">
-          <span>Sin autor</span>
-          <span>Sin likes</span>
-          <span>Sin comentarios</span>
-        </div>
-        <p class="propuesta-key">Las únicas reacciones posibles son de resonancia: esto resuena conmigo, te entiendo, me diste una idea, tu historia me inspira.</p>
+        <p class="propuesta-key">Un espacio donde lo que importa es la historia, no quién la cuenta.</p>
       </div>
     </div>
   </div>
 
-  <!-- 4. MOTIVACIÓN -->
+  <!-- 5. CÓMO -->
+  <div class="slide slide--step">
+    <div class="slide-inner">
+      <div class="step-label">¿Cómo lo lograríamos?</div>
+      <img class="slide-icon" src="assets/isotipo_claro.png" alt="Simpleno" style="filter:none;object-fit:contain;">
+      <div class="propuesta-tags" style="justify-content:center;margin-bottom:16px;">
+        <span>Sin autor</span><span>Sin likes</span><span>Sin comentarios</span>
+      </div>
+      <p class="slide-body">No queremos que la historia construya una audiencia alrededor de alguien alimentando más el ego, la comparación, la búsqueda de reconocimiento, y la no autenticidad.</p>
+      <div class="resonancias-row">
+        <div class="resonancia-item"><img src="assets/resonancia_01.svg" alt=""><span>Esto resuena conmigo</span></div>
+        <div class="resonancia-item"><img src="assets/resonancia_02.svg" alt=""><span>Te entiendo</span></div>
+        <div class="resonancia-item"><img src="assets/resonancia_03.svg" alt=""><span>Me diste una idea</span></div>
+        <div class="resonancia-item"><img src="assets/resonancia_04.svg" alt=""><span>Tu historia me inspira</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. MOTIVACIÓN -->
   <div class="slide slide--step">
     <div class="slide-inner">
       <div class="step-label">Las motivaciones</div>
-      <img class="slide-icon" src="assets/logo_claro.png" alt="Simpleno">
+      <img class="slide-icon" src="assets/logo_claro.png" alt="Simpleno" style="filter:none;object-fit:contain;">
       <h2>¿Por qué lo haríamos?</h2>
       <p class="slide-body">Hay una enorme necesidad de contar hasta lo que comemos. Publicamos el postre que nos comemos. Paradójicamente, ¿por qué nos callamos de lo que nos hace verdaderamente humanos y nos diferencia de toda especie, incluso de los Robots?</p>
       <p class="slide-key">Cuál es la motivación para hacer lo que naturalmente no queremos hacer.</p>
     </div>
   </div>
 
-  <!-- 5. PASO 01 -->
+  <!-- 7. SOLTAR -->
   <div class="slide slide--step">
     <div class="slide-inner">
       <div class="step-label">01 · Soltar</div>
@@ -489,7 +466,7 @@ html, body {
     </div>
   </div>
 
-  <!-- 5. PASO 02 -->
+  <!-- 8. SER AUTÉNTICOS -->
   <div class="slide slide--step">
     <div class="slide-inner">
       <div class="step-label">02 · Ser auténticos</div>
@@ -501,7 +478,7 @@ html, body {
     </div>
   </div>
 
-  <!-- 6. PASO 03 -->
+  <!-- 9. LIBERARSE -->
   <div class="slide slide--step">
     <div class="slide-inner">
       <div class="step-label">03 · Liberarse</div>
@@ -513,7 +490,7 @@ html, body {
     </div>
   </div>
 
-  <!-- 7. PASO 04 -->
+  <!-- 10. DAR -->
   <div class="slide slide--step">
     <div class="slide-inner">
       <div class="step-label">04 · Dar</div>
@@ -525,11 +502,11 @@ html, body {
     </div>
   </div>
 
-  <!-- 8. PASO 05 -->
+  <!-- 11. CONECTAR -->
   <div class="slide slide--step">
     <div class="slide-inner">
       <div class="step-label">05 · Conectar</div>
-      <img class="slide-icon" src="assets/icono_05_conectar.png" alt="Conectar">
+      <img class="slide-icon" src="assets/icono_05_conectar.png" alt="Conectar" style="object-fit:contain;">
       <h2>Encontrarnos en las historias de otros.</h2>
       <p class="slide-body">No hace falta conocerse para reconocerse en una experiencia. No hace falta que se crucen dos vidas para que una sostenga a la otra.</p>
       <p class="slide-key">Una historia puede conectar dos vidas que nunca se cruzarán.</p>
@@ -537,11 +514,11 @@ html, body {
     </div>
   </div>
 
-  <!-- 9. PASO 06 -->
+  <!-- 12. TRASCENDER -->
   <div class="slide slide--step">
     <div class="slide-inner">
       <div class="step-label">06 · Trascender</div>
-      <img class="slide-icon" src="assets/icono_06_trascender.svg" alt="Trascender">
+      <img class="slide-icon" src="assets/isotipo_claro.png" alt="Trascender" style="filter:none;object-fit:contain;width:88px;height:88px;">
       <h2>Que lo vivido siga teniendo sentido para otro.</h2>
       <p class="slide-body">Porque trascendemos cuando aquello que vivimos se convierte en algo que puede ser vehículo para otros, inspirando o sosteniendo. Y para eso no necesitamos que sepan quiénes somos. Ni siquiera necesitamos saber a quién llegó nuestra historia. Alcanza con que aquello que vivimos pueda seguir teniendo sentido para alguien más.</p>
       <p class="slide-body">Y así, historia tras historia, vamos construyendo un tejido invisible de experiencias humanas.</p>
@@ -549,23 +526,26 @@ html, body {
     </div>
   </div>
 
-  <!-- 12. CIERRE -->
+  <!-- 13. CONCLUSIÓN -->
   <div class="slide slide--cierre">
     <div class="slide-inner">
       <p class="slide-body" style="max-width:640px;margin:0 auto 32px;">Historia tras historia, vamos construyendo un tejido invisible de experiencias humanas. Una memoria colectiva que puede permanecer mucho más allá de nosotros.</p>
-      <p class="cierre-grande">Las personas pasan,<br>las historias quedan.</p>
+      <p class="cierre-grande">Las personas pasan,<br>las historias se quedan.</p>
       <img style="width:clamp(140px,18vw,220px);height:auto;display:block;margin:28px auto 12px;" src="assets/logo_claro.png" alt="Simpleno">
       <p class="cierre-url">simpleno.co</p>
     </div>
   </div>
 
-  <!-- 13. GRACIAS -->
-  <div class="slide" style="background:#24103F; flex-direction:column; gap:32px;">
+  <!-- 14. GRACIAS -->
+  <div class="slide" style="background:#24103F; flex-direction:column; gap:28px;">
     <p style="font-size:clamp(80px,12vw,160px);font-weight:400;color:#FFFDF9;margin:0;line-height:1;font-family:Newsreader,Georgia,serif;">Gracias.</p>
     <img style="width:clamp(180px,22vw,300px);height:auto;display:block;" src="assets/logo_claro.png" alt="Simpleno">
+    <a href="https://simpleno.co" target="_blank" style="font-size:clamp(15px,1.5vw,20px);color:rgba(255,253,249,0.55);letter-spacing:0.08em;margin:0;text-decoration:none;">simpleno.co</a>
+    <p style="font-size:clamp(14px,1.3vw,18px);color:#C9B6EE;font-weight:300;margin:0;">Escuchamos tus opiniones.</p>
   </div>
 
 </div>
+
 
 <button class="nav-btn" id="prev" aria-label="Anterior">&#8592;</button>
 <button class="nav-btn" id="next" aria-label="Siguiente">&#8594;</button>
