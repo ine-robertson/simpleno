@@ -69,36 +69,87 @@ html, body {
   margin-bottom: 20px;
 }
 
-/* ── HOOK ── */
-.slide--hook .hook-q {
-  font-size: clamp(28px, 3.8vw, 54px);
+/* ── LOGO SLIDE ── */
+.logo-grande {
+  width: clamp(280px, 36vw, 520px);
+  height: auto;
+  display: block;
+}
+
+/* ── SPLIT LAYOUT ── */
+.slide--split {
+  flex-direction: row;
+  padding: 0;
+  align-items: stretch;
+}
+.split-left {
+  width: 45%;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+}
+.split-left > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.split-left--ig {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F5F5F5;
+}
+.split-placeholder {
+  width: 45%;
+  flex-shrink: 0;
+  background: #EDE8F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.split-placeholder > img {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  opacity: 0.15;
+}
+.split-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 90px 52px;
+  text-align: center;
+  background: #FFFDF9;
+}
+.split-label {
+  font-size: clamp(22px, 2.4vw, 32px);
+  letter-spacing: 0.06em;
+  color: #5B2E94;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.split-icon {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 28px;
+  display: block;
+}
+.split-right h2 {
+  font-size: clamp(28px, 3.2vw, 50px);
   font-weight: 400;
   line-height: 1.18;
   color: #24103F;
-  margin-bottom: 28px;
+  max-width: 480px;
+  margin-bottom: 16px;
 }
-.hook-gold {
-  display: inline-block;
-  font-size: clamp(16px, 1.6vw, 20px);
-  font-weight: 500;
-  color: #24103F;
-  background: #F5C542;
-  padding: 3px 10px;
-}
-
-/* ── PROBLEMA ── */
-.slide--problema .problema-split {
-  display: flex;
-  align-items: center;
-  gap: 48px;
-  text-align: left;
-}
-.slide--problema h2 {
-  font-size: clamp(22px, 2.4vw, 32px);
-  font-weight: 400;
-  line-height: 1.28;
-  color: #24103F;
-  flex: 1;
+.split-logo {
+  width: clamp(140px, 18vw, 260px);
+  height: auto;
+  margin: 20px auto 0;
+  display: block;
 }
 
 /* Instagram mockup */
@@ -142,104 +193,6 @@ html, body {
 .ig-caption { padding: 0 12px 10px; font-size: 12px; line-height: 1.4; color: #262626; }
 .ig-caption strong { font-weight: 600; }
 .ig-caption .ig-hashtag { color: #00376B; }
-
-/* ── PROPUESTA ── */
-.slide--propuesta {
-  padding: 0 !important;
-  text-align: left;
-}
-.propuesta-split {
-  display: flex;
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
-}
-.propuesta-foto {
-  flex: 0 0 45%;
-  overflow: hidden;
-  position: relative;
-}
-.propuesta-foto img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-.propuesta-texto {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 60px 56px 60px 52px;
-  background: #FFFDF9;
-}
-.slide--propuesta .eyebrow { margin-bottom: 20px; }
-.slide--propuesta h2 {
-  font-size: clamp(22px, 2.4vw, 36px);
-  font-weight: 400;
-  line-height: 1.22;
-  color: #24103F;
-  margin-bottom: 28px;
-}
-.propuesta-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-bottom: 28px;
-}
-.propuesta-tags span {
-  border: 1px solid #DED6EC;
-  color: #5B2E94;
-  padding: 7px 18px;
-  border-radius: 100px;
-  font-size: 14px;
-}
-.propuesta-key {
-  font-size: clamp(15px, 1.4vw, 18px);
-  color: #63596A;
-  font-style: italic;
-  line-height: 1.65;
-}
-@media (max-width: 700px) {
-  .propuesta-split { flex-direction: column; }
-  .propuesta-foto { flex: 0 0 220px; }
-  .propuesta-texto { padding: 32px 28px; }
-}
-
-/* ── STEPS ── */
-.slide--step .step-label {
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  color: #5B2E94;
-  font-weight: 500;
-  text-transform: uppercase;
-  margin-bottom: 18px;
-}
-.slide--step .slide-icon {
-  width: 160px; height: 160px;
-  margin: 0 auto 32px;
-  display: block;
-}
-.slide--step h2 {
-  font-size: clamp(42px, 5.5vw, 78px);
-  font-weight: 400;
-  line-height: 1.15;
-  color: #24103F;
-  margin-bottom: 24px;
-}
-.slide-key {
-  font-size: clamp(16px, 1.5vw, 18px);
-  font-weight: 500;
-  color: #24103F;
-  line-height: 1.55;
-  border-left: 3px solid #F5C542;
-  padding: 4px 0 4px 18px;
-  text-align: left;
-  display: inline-block;
-}
 
 /* ── CIERRE ── */
 .slide--cierre { overflow: hidden; }
@@ -348,61 +301,6 @@ img.cierre-bg[data-step] { transform: none; transition: opacity 0.65s ease; }
   #next { right: 6px; }
 }
 
-/* ── PASO 01 SOLTAR: split foto + texto ── */
-.slide--soltar { padding: 90px 48px; }
-.soltar-split {
-  display: flex;
-  align-items: center;
-  gap: 52px;
-  max-width: 960px;
-  width: 100%;
-}
-.soltar-foto {
-  width: 260px;
-  height: 220px;
-  flex-shrink: 0;
-  border-radius: 8px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.14);
-  object-fit: cover;
-  object-position: center 85%;
-}
-.slide--soltar .slide-inner { max-width: 540px; }
-.slide--soltar h2 { font-size: clamp(28px, 3.2vw, 44px) !important; }
-.slide--soltar .slide-icon {
-  width: 72px; height: 72px;
-  margin: 0 0 20px 0;
-}
-
-/* ── SLIDE CON FONDO DE IMAGEN (reutilizable) ── */
-.slide-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%; height: 100%;
-  object-fit: cover;
-  z-index: 0;
-}
-img.slide-bg[data-step] { transform: none; transition: opacity 0.65s ease; }
-
-.slide-bg-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(0,8,36,0.58);
-  z-index: 1;
-  opacity: 0;
-  transition: opacity 0.65s ease;
-  pointer-events: none;
-}
-.slide-bg.visible ~ .slide-bg-overlay { opacity: 1; }
-
-.slide-bg ~ .slide-bg-overlay ~ .slide-inner {
-  position: relative;
-  z-index: 2;
-}
-.slide-bg.visible ~ .slide-bg-overlay ~ .slide-inner .step-label { color: rgba(255,253,249,0.6); }
-.slide-bg.visible ~ .slide-bg-overlay ~ .slide-inner h2,
-.slide-bg.visible ~ .slide-bg-overlay ~ .slide-inner .slide-key { color: #FFFDF9; }
-.slide-bg.visible ~ .slide-bg-overlay ~ .slide-inner .slide-key { border-left-color: #F5C542; }
-
 /* ── BUILDS (PowerPoint-style) ── */
 [data-step] {
   opacity: 0;
@@ -424,142 +322,139 @@ img.slide-bg[data-step] { transform: none; transition: opacity 0.65s ease; }
 
 <div class="deck" id="deck">
 
-  <!-- 1. HOOK -->
-  <div class="slide slide--hook active">
-    <div class="slide-inner">
-      <div class="eyebrow" data-step>Historias de gente común, sin autor.</div>
-      <p class="hook-q" data-step>¿Qué contarías si pudieras no preocuparte por lo que pensarán de vos?</p>
-      <span class="hook-gold" data-step>De esa pregunta nace Simpleno.</span>
+  <!-- 1. LOGO -->
+  <div class="slide active" style="background:#FFFDF9;">
+    <img class="logo-grande" src="assets/logo_claro.png" alt="Simpleno">
+  </div>
+
+  <!-- 2. HOOK -->
+  <div class="slide slide--split">
+    <div class="split-placeholder"></div>
+    <div class="split-right">
+      <p class="split-label" data-step>Historias de gente común, sin autor.</p>
+      <h2 data-step>¿Qué contarías si pudieras no preocuparte por lo que pensarán de vos?</h2>
+      <img class="split-logo" data-step src="assets/logo_claro.png" alt="Simpleno">
     </div>
   </div>
 
-  <!-- 2. PROBLEMA -->
-  <div class="slide slide--problema">
-    <div class="slide-inner">
-      <div class="eyebrow">La pregunta</div>
-      <div class="problema-split">
-
-        <!-- Instagram post -->
-        <div class="ig-post">
-          <div class="ig-header">
-            <div class="ig-avatar"></div>
-            <div class="ig-user">
-              <span class="ig-username">sofi.cocina</span>
-              <span class="ig-location">Córdoba, Argentina</span>
-            </div>
-            <span class="ig-menu">···</span>
+  <!-- 3. PROBLEMA -->
+  <div class="slide slide--split">
+    <div class="split-left split-left--ig">
+      <div class="ig-post">
+        <div class="ig-header">
+          <div class="ig-avatar"></div>
+          <div class="ig-user">
+            <span class="ig-username">sofi.cocina</span>
+            <span class="ig-location">Córdoba, Argentina</span>
           </div>
-          <div class="ig-photo">
-            <img src="assets/ig-food.jpg" alt="Foto comida Instagram" style="width:230px;height:230px;object-fit:cover;object-position:center;display:block;">
-          </div>
-          <div class="ig-actions">
-            <div class="ig-actions-left">
-              <!-- Heart -->
-              <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              <!-- Comment -->
-              <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              <!-- Share -->
-              <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            </div>
-            <!-- Bookmark -->
-            <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8" width="22" height="22"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-          </div>
-          <div class="ig-likes">847 Me gusta</div>
-          <div class="ig-caption"><strong>sofi.cocina</strong> Risotto de champiñones, el de siempre 🍄✨ <span class="ig-hashtag">#food #almuerzo #casero #córdoba</span></div>
+          <span class="ig-menu">···</span>
         </div>
-
-        <!-- Texto -->
-        <h2 data-step>Si necesitamos contar hasta el postre que nos comemos, ¿por qué nos callamos de lo que nos hace verdaderamente humanos?</h2>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. PROPUESTA -->
-  <div class="slide slide--propuesta">
-    <div class="propuesta-split">
-      <div class="propuesta-foto"><img src="assets/personas-grupo.avif" alt="Personas en grupo"></div>
-      <div class="propuesta-texto">
-        <div class="eyebrow">La propuesta</div>
-        <h2>Un espacio para contar vivencias reales, genuinas, que elimina las barreras que nos impiden hacerlo.</h2>
-        <div class="propuesta-tags">
-          <span data-step>Sin nombre</span>
-          <span data-step>Sin comentarios</span>
-          <span data-step>Sin opiniones</span>
+        <div class="ig-photo">
+          <img src="assets/ig-food.jpg" alt="" style="width:230px;height:230px;object-fit:cover;display:block;">
         </div>
-        <p class="propuesta-key" data-step>Solo la historia. Solo el silencio. Solo la resonancia.</p>
+        <div class="ig-actions">
+          <div class="ig-actions-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8" width="22" height="22"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="ig-likes">847 Me gusta</div>
+        <div class="ig-caption"><strong>sofi.cocina</strong> Risotto de champiñones, el de siempre 🍄✨ <span class="ig-hashtag">#food #almuerzo #casero</span></div>
       </div>
+    </div>
+    <div class="split-right">
+      <p class="split-label">La pregunta</p>
+      <h2 data-step>Si necesitamos contar hasta el postre que nos comemos, ¿por qué nos callamos de lo que nos hace verdaderamente humanos?</h2>
     </div>
   </div>
 
-  <!-- 4. PASO 01 -->
-  <div class="slide slide--step slide--soltar">
-    <div class="soltar-split">
-      <img class="soltar-foto" data-step src="assets/soltar.jpg" alt="Soltar">
-      <div class="slide-inner" style="text-align:left;">
-        <div class="step-label">01 · Soltar</div>
-        <img class="slide-icon" data-step src="assets/icono_01_soltar.svg" alt="Soltar">
-        <h2 data-step>Hay experiencias que permanecen con nosotros.</h2>
-        <p class="slide-key" data-step>Porque cuando creemos que guardamos vivencias, en realidad esas vivencias nos guardan a nosotros.</p>
-      </div>
+  <!-- 4. PROPUESTA -->
+  <div class="slide slide--split">
+    <div class="split-left">
+      <img src="assets/personas-grupo.avif" alt="">
+    </div>
+    <div class="split-right">
+      <p class="split-label">La propuesta</p>
+      <h2 data-step>Plataforma de Vivencias Reales escritas.</h2>
+      <h2 data-step>Eliminando barreras.</h2>
     </div>
   </div>
 
-  <!-- 5. PASO 02 -->
-  <div class="slide slide--step">
-    <img class="slide-bg" data-step src="assets/autentico.jpg" alt="" style="object-position: center center;">
-    <div class="slide-bg-overlay"></div>
-    <div class="slide-inner">
-      <div class="step-label">02 · Ser auténticos</div>
-      <img class="slide-icon" data-step src="assets/icono_02_ser_autenticos.svg" alt="Ser auténticos">
+  <!-- 5. SOLTAR -->
+  <div class="slide slide--split">
+    <div class="split-left">
+      <img src="assets/soltar.jpg" alt="" style="object-position: center 85%;">
+    </div>
+    <div class="split-right">
+      <p class="split-label">Soltar</p>
+      <img class="split-icon" data-step src="assets/icono_01_soltar.svg" alt="">
+      <h2 data-step>Hay experiencias que permanecen con nosotros.</h2>
+    </div>
+  </div>
+
+  <!-- 6. SER AUTÉNTICOS -->
+  <div class="slide slide--split">
+    <div class="split-left">
+      <img src="assets/autentico.jpg" alt="">
+    </div>
+    <div class="split-right">
+      <p class="split-label">Ser auténticos</p>
+      <img class="split-icon" data-step src="assets/icono_02_ser_autenticos.svg" alt="">
       <h2 data-step>Contar sin construir una versión de nosotros mismos.</h2>
-      <p class="slide-key" data-step>La verdad tiene peso. Lo genuino tiene potencia. Lo auténtico nos acerca.</p>
     </div>
   </div>
 
-  <!-- 6. PASO 03 -->
-  <div class="slide slide--step">
-    <div class="slide-inner">
-      <div class="step-label">03 · Liberarse</div>
-      <img class="slide-icon" data-step src="assets/icono_03_liberarse.svg" alt="Liberarse">
+  <!-- 7. LIBERARSE -->
+  <div class="slide slide--split">
+    <div class="split-placeholder">
+      <img src="assets/icono_03_liberarse.svg" alt="">
+    </div>
+    <div class="split-right">
+      <p class="split-label">Liberarse</p>
+      <img class="split-icon" data-step src="assets/icono_03_liberarse.svg" alt="">
       <h2 data-step>Dejar de cargar solos lo que nos pasa.</h2>
-      <p class="slide-key" data-step>Nombrar también puede ser una forma de hacerlo más liviano.</p>
     </div>
   </div>
 
-  <!-- 7. PASO 04 -->
-  <div class="slide slide--step">
-    <div class="slide-inner">
-      <div class="step-label">04 · Dar</div>
-      <img class="slide-icon" data-step src="assets/icono_04_dar.svg" alt="Dar">
+  <!-- 8. DAR -->
+  <div class="slide slide--split">
+    <div class="split-placeholder">
+      <img src="assets/icono_04_dar.svg" alt="">
+    </div>
+    <div class="split-right">
+      <p class="split-label">Dar</p>
+      <img class="split-icon" data-step src="assets/icono_04_dar.svg" alt="">
       <h2 data-step>Compartir sin esperar nada a cambio.</h2>
-      <p class="slide-key" data-step>Contar también puede ser un acto de generosidad.</p>
     </div>
   </div>
 
-  <!-- 8. PASO 05 -->
-  <div class="slide slide--step">
-    <img class="slide-bg" data-step src="assets/conectar.jpg" alt="" style="object-position: center 18%;">
-    <div class="slide-bg-overlay"></div>
-    <div class="slide-inner">
-      <div class="step-label">05 · Conectar</div>
-      <img class="slide-icon" data-step src="assets/icono_05_conectar.svg" alt="Conectar">
+  <!-- 9. CONECTAR -->
+  <div class="slide slide--split">
+    <div class="split-left">
+      <img src="assets/conectar.jpg" alt="" style="object-position: center 18%;">
+    </div>
+    <div class="split-right">
+      <p class="split-label">Conectar</p>
+      <img class="split-icon" data-step src="assets/icono_05_conectar.svg" alt="">
       <h2 data-step>Encontrarnos en las historias de otros.</h2>
-      <p class="slide-key" data-step>Una historia puede conectar dos vidas que nunca se cruzarán.</p>
     </div>
   </div>
 
-  <!-- 9. PASO 06 -->
-  <div class="slide slide--step">
-    <div class="slide-inner">
-      <div class="step-label">06 · Trascender</div>
-      <img class="slide-icon" data-step src="assets/icono_06_trascender.svg" alt="Trascender">
+  <!-- 10. TRASCENDER -->
+  <div class="slide slide--split">
+    <div class="split-placeholder">
+      <img src="assets/icono_06_trascender.svg" alt="">
+    </div>
+    <div class="split-right">
+      <p class="split-label">Trascender</p>
+      <img class="split-icon" data-step src="assets/icono_06_trascender.svg" alt="">
       <h2 data-step>Que lo vivido siga teniendo sentido para otro.</h2>
-      <p class="slide-key" data-step>Ahí aparece el sentido más profundo de compartir.</p>
     </div>
   </div>
 
-  <!-- 10. CIERRE -->
+  <!-- 11. CIERRE -->
   <div class="slide slide--cierre">
     <img class="cierre-bg" data-step src="assets/dna.jpg" alt="">
     <div class="cierre-overlay"></div>
