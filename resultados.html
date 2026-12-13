@@ -474,7 +474,7 @@ body{padding:0!important;background:var(--crema)!important;color:var(--carbon)!i
     prompt += '\nRespondé con un JSON con esta estructura exacta (sin markdown, solo JSON puro):\n';
     prompt += '{"resumenes":{"Primera reacción al concepto":"...","¿Por qué te las guardás?":"...","¿Qué cambia en una historia cuando no sabés quién la vivió?":"...","¿Qué te inspira o dice la palabra Simpleno?":"...","Cierre — todo lo que tengas para decir":"..."},"foda":{"fortalezas":["..."],"oportunidades":["..."],"debilidades":["..."],"amenazas":["..."]}}';
 
-    fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + GEMINI_KEY, {
+    fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=' + GEMINI_KEY, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
