@@ -503,33 +503,37 @@ html, body {
 .propuesta-texto h2,
 .propuesta-texto .eyebrow { text-align: center !important; }
 
-/* Títulos grandes para ver desde lejos */
-.slide--split-txt .hook-q {
-  font-size: clamp(48px, 6vw, 88px) !important;
-  margin-bottom: 24px !important;
-}
-.slide--split-txt .hook-gold {
-  display: block !important;
-  font-size: clamp(22px, 2.4vw, 32px) !important;
-  background: #F5C542 !important;
-  padding: 6px 20px !important;
-  margin: 0 auto !important;
-}
+/* Títulos chicos (ya están en la slide) */
+.slide--split-txt .hook-q,
 .slide--split-txt h2,
-.slide--step h2 {
-  font-size: clamp(48px, 6vw, 88px) !important;
-  margin-bottom: 0 !important;
-}
+.slide--step h2,
 .slide--propuesta h2 {
-  font-size: clamp(48px, 6vw, 88px) !important;
-  text-align: center !important;
-  margin-bottom: 0 !important;
+  font-size: clamp(14px, 1.6vw, 18px) !important;
+  margin-bottom: 16px !important;
+  color: #9A8FAA !important;
+  font-weight: 400 !important;
 }
 .slide--split-txt .step-label,
 .slide--split-txt .eyebrow,
 .slide--propuesta .eyebrow {
-  font-size: clamp(16px, 1.8vw, 22px) !important;
-  margin-bottom: 24px !important;
+  font-size: 11px !important;
+  margin-bottom: 10px !important;
+}
+.slide--split-txt .hook-gold {
+  font-size: 12px !important;
+  padding: 2px 10px !important;
+}
+
+/* Texto grande para leer desde el celular */
+.slide-body,
+.hook-body,
+.problema-body,
+.propuesta-key,
+.slide-transition,
+.slide-key {
+  font-size: 22px !important;
+  line-height: 1.65 !important;
+  color: #24103F !important;
 }
 </style>
 </head>
