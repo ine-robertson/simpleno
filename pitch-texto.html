@@ -448,6 +448,98 @@ html, body {
   .split-txt-left { flex: 0 0 220px; }
   .split-txt-right { padding: 32px 28px; }
 }
+
+/* ── MODO SOLO TÍTULO (sin fotos) ── */
+.split-txt-left,
+.propuesta-foto,
+.slide-body,
+.slide-transition,
+.hook-body,
+.problema-body,
+.propuesta-key,
+.propuesta-tags,
+.resonancias-row,
+.slide-icon,
+.slide-key { display: none; }
+
+.slide--split-txt {
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 90px 80px !important;
+  text-align: center !important;
+}
+.slide--split-txt .split-txt-right {
+  flex: none !important;
+  width: 100% !important;
+  max-width: 1000px !important;
+  overflow-y: visible !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.slide--split-txt .slide-inner {
+  text-align: center !important;
+  max-width: 1000px !important;
+}
+.slide--split-txt h2,
+.slide--split-txt .step-label,
+.slide--split-txt .eyebrow { text-align: center !important; }
+
+.slide--propuesta {
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 90px 80px !important;
+  position: relative !important;
+}
+.propuesta-split {
+  position: static !important;
+  height: auto !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: auto !important;
+}
+.propuesta-texto {
+  flex: none !important;
+  padding: 0 !important;
+  text-align: center !important;
+  align-items: center !important;
+  background: transparent !important;
+}
+.propuesta-texto h2,
+.propuesta-texto .eyebrow { text-align: center !important; }
+
+/* Títulos grandes para ver desde lejos */
+.slide--split-txt .hook-q {
+  font-size: clamp(48px, 6vw, 88px) !important;
+  margin-bottom: 24px !important;
+}
+.slide--split-txt .hook-gold {
+  display: block !important;
+  font-size: clamp(22px, 2.4vw, 32px) !important;
+  background: #F5C542 !important;
+  padding: 6px 20px !important;
+  margin: 0 auto !important;
+}
+.slide--split-txt h2,
+.slide--step h2 {
+  font-size: clamp(48px, 6vw, 88px) !important;
+  margin-bottom: 0 !important;
+}
+.slide--propuesta h2 {
+  font-size: clamp(48px, 6vw, 88px) !important;
+  text-align: center !important;
+  margin-bottom: 0 !important;
+}
+.slide--split-txt .step-label,
+.slide--split-txt .eyebrow,
+.slide--propuesta .eyebrow {
+  font-size: clamp(16px, 1.8vw, 22px) !important;
+  margin-bottom: 24px !important;
+}
 </style>
 </head>
 <body>
